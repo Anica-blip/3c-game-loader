@@ -46,6 +46,7 @@
       "override": {
         "titleText": "Open The Door",
         "subtitleText": "Someone Left You A Note",
+        "subtitleColor": "#ffffff",
         "mechanicData": {
           "revealImage": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.sticktoit.png"
         },
@@ -71,10 +72,10 @@
       "mechanicData": {
         "lay": {
           "x0": 1229.8,
-          "y0": 423.1,
+          "y0": 383.1,
           "w": 600.5,
-          "h": 429.9,
-          "size": 1
+          "h": 469.9,
+          "size": 0.78
         },
         "p1": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.puzzle1.png",
@@ -86,12 +87,12 @@
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.puzzle2.png",
           "cx": 1647.5,
           "cy": 635.1,
-          "size": 375.8,
-          "rot": -11.6
+          "size": 375.8
         },
         "slide": 170,
         "descDrop": 120,
-        "descEnd": 56
+        "descEnd": 56,
+        "descEndMobile": 2
       }
     },
     {
@@ -118,33 +119,38 @@
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadbutton.png",
           "cx": 842.5,
           "cy": 852.5,
-          "size": 125
+          "size": 125,
+          "z": 8
         },
         "roads": [
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.fork-roadstraight.png",
             "cx": 1018.0,
             "cy": 655.0,
-            "size": 352
+            "size": 352,
+            "z": 6
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadleft.png",
             "cx": 930.5,
             "cy": 591.7,
-            "size": 254
+            "size": 254,
+            "z": 3
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadright.png",
             "cx": 1050.4,
             "cy": 702.3,
-            "size": 250
+            "size": 250,
+            "z": 4
           }
         ],
         "bulb": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.bulb.png",
           "cx": 1007.1,
           "cy": 508.6,
-          "size": 86
+          "size": 86,
+          "z": 9
         },
         "hit": {
           "x": 780,
@@ -208,18 +214,18 @@
         },
         "landings": [
           [
-            -52,
-            -40,
+            -34,
+            -26,
             -4
           ],
           [
-            30,
-            -26,
+            22,
+            -18,
             5
           ],
           [
-            -13,
-            13,
+            -9,
+            9,
             -2
           ],
           [
@@ -266,13 +272,15 @@
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.noteorange.png",
             "cx": 956,
             "cy": 572,
-            "size": 75
+            "size": 75,
+            "z": 3
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.notepurple.png",
             "cx": 1062,
             "cy": 572,
-            "size": 74
+            "size": 74,
+            "z": 3
           }
         ],
         "stops": [
@@ -302,9 +310,9 @@
       "mechanicData": {
         "lay": {
           "x0": 710.3,
-          "y0": 420.4,
-          "w": 499.7,
-          "h": 496.0,
+          "y0": 414.5,
+          "w": 504.4,
+          "h": 502.0,
           "size": 1
         },
         "base": {
@@ -316,9 +324,9 @@
         "figures": [
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-holdingarrow.png",
-            "cx": 786.3,
-            "cy": 720.4,
-            "size": 198
+            "cx": 787.1,
+            "cy": 709.1,
+            "size": 221.8
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-carrysign.png",
@@ -328,9 +336,9 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-holdingflag.png",
-            "cx": 1152.0,
-            "cy": 536.6,
-            "size": 185
+            "cx": 1152.6,
+            "cy": 541.7,
+            "size": 207.2
           }
         ],
         "gaps": [
@@ -355,9 +363,9 @@
       "mechanicData": {
         "lay": {
           "x0": 520.5,
-          "y0": 439.9,
+          "y0": 446.4,
           "w": 631.7,
-          "h": 502.1,
+          "h": 495.5,
           "size": 1
         },
         "base": {
@@ -375,21 +383,24 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-sticknote.png",
-            "cx": 859.5,
-            "cy": 730.5,
-            "size": 179
+            "cx": 869.4,
+            "cy": 733.7,
+            "size": 179.0,
+            "rot": 12
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-midhelp.png",
-            "cx": 953.0,
-            "cy": 642.5,
-            "size": 179
+            "cx": 969.6,
+            "cy": 645.4,
+            "size": 179.0,
+            "rot": 11
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-toppull.png",
-            "cx": 1038.6,
-            "cy": 563.1,
-            "size": 203
+            "cx": 1062.8,
+            "cy": 565.7,
+            "size": 194.9,
+            "rot": 14
           }
         ],
         "gaps": [
@@ -529,7 +540,8 @@
             "w": 237.2,
             "h": 190.7,
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
-            "text": "MISS, ADJUST, THROW AGAIN"
+            "text": "MISS, ADJUST, THROW AGAIN",
+            "fs": 9.3
           },
           {
             "x": 969.1,

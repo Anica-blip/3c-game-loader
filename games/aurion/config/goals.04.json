@@ -1,0 +1,618 @@
+{
+  "_repoPath": "Repo path: games/aurion/config/goals.04.json (JSON has no comments, so this first line is a label only)",
+  "gameType": "aurion-goal04",
+  "inheritFrom": "goals.01",
+  "inheritGlobals": [
+    "background",
+    "ambientSound",
+    "ambientVolume"
+  ],
+  "sfxVolume": 0.8,
+  "pressVoice": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2003/press-it.mp3",
+  "sfx": {},
+  "credits": "Design and development\nClaude (Anthropic)\n\nHosting\nGitHub Pages\n\nArtwork\nAnimated Text Design\nAurion hero image, ChatGPT & Canva Create\nBackground and images, Canva Create\n\nVoice\nElevenLabs, voiceover\nMagic Hour, Aurion lip sync\n\nCreative direction\nCasey, Creative Director\n\nProducer & Creator\nAnica",
+  "decisions": [
+    {
+      "inherit": {
+        "match": "landing page",
+        "orIndex": 0
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Ready"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "match": "consent page",
+        "orIndex": 1
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Step In"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "mechanic": "door",
+        "orIndex": 2
+      },
+      "override": {
+        "titleText": "Open The Door",
+        "subtitleText": "Someone Left You A Note",
+        "mechanicData": {
+          "revealImage": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.sticktoit.png"
+        },
+        "buttons": [
+          {
+            "text": "Show Me The Way"
+          }
+        ]
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "04 putting the pieces that fit",
+      "mechanic": "g4-puzzle",
+      "titleText": "Putting The Pieces That Fit",
+      "buttons": [
+        {
+          "text": "Added The Pieces"
+        }
+      ],
+      "descText": "An Idea Needs Pieces.\nPieces Need An Idea.\nFit Them Together.",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/04%20PUTTING%20THE%20PIECES%20THAT%20FIT.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 1229.8,
+          "y0": 423.1,
+          "w": 600.5,
+          "h": 429.9,
+          "size": 1
+        },
+        "p1": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.puzzle1.png",
+          "cx": 1405.5,
+          "cy": 650.4,
+          "size": 333.4
+        },
+        "p2": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.puzzle2.png",
+          "cx": 1647.5,
+          "cy": 635.1,
+          "size": 375.8,
+          "rot": -11.6
+        },
+        "slide": 170,
+        "descDrop": 120,
+        "descEnd": 56
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "05 choose your road",
+      "mechanic": "g4-fork",
+      "titleText": "Choose Your Road",
+      "buttons": [
+        {
+          "text": "I Choose My Road"
+        }
+      ],
+      "subtitleText": "Every Road Still Reaches The Goal",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/05%20CHOOSE%20YOUR%20ROAD.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 750.0,
+          "y0": 437.1,
+          "w": 465.2,
+          "h": 482.2,
+          "size": 1
+        },
+        "disc": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadbutton.png",
+          "cx": 842.5,
+          "cy": 852.5,
+          "size": 125
+        },
+        "roads": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.fork-roadstraight.png",
+            "cx": 1018.0,
+            "cy": 655.0,
+            "size": 352
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadleft.png",
+            "cx": 930.5,
+            "cy": 591.7,
+            "size": 254
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadright.png",
+            "cx": 1050.4,
+            "cy": 702.3,
+            "size": 250
+          }
+        ],
+        "bulb": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.bulb.png",
+          "cx": 1007.1,
+          "cy": 508.6,
+          "size": 86
+        },
+        "hit": {
+          "x": 780,
+          "y": 814.7,
+          "w": 125,
+          "h": 74.7
+        },
+        "bulbAt": 0.4
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "06 keep aiming",
+      "mechanic": "g4-darts",
+      "titleText": "Keep Aiming",
+      "buttons": [
+        {
+          "text": "Getting Good"
+        }
+      ],
+      "subtitleText": "Every Dart Teaches The Skill",
+      "mechanicData": {
+        "lay": {
+          "x0": 723.8,
+          "y0": 395.2,
+          "w": 491.3,
+          "h": 509.3,
+          "size": 1
+        },
+        "board": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.dartboard.png",
+          "cx": 960.4,
+          "cy": 649.9,
+          "size": 449.3
+        },
+        "thrower": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-sticknote.png",
+          "cx": 829.8,
+          "cy": 703.8,
+          "size": 338
+        },
+        "bull": {
+          "x": 1093.2,
+          "y": 512.6
+        },
+        "hand": {
+          "x": 894.3,
+          "y": 534.8
+        },
+        "arc": 40,
+        "dart": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.dart.png",
+          "size": 39,
+          "tip": [
+            1032,
+            43
+          ],
+          "restRot": 88,
+          "flyRot": 40,
+          "flightMs": 620
+        },
+        "landings": [
+          [
+            -52,
+            -40,
+            -4
+          ],
+          [
+            30,
+            -26,
+            5
+          ],
+          [
+            -13,
+            13,
+            -2
+          ],
+          [
+            3,
+            -2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "07 check the steps",
+      "mechanic": "g4-calendar",
+      "titleText": "Check The Steps",
+      "buttons": [
+        {
+          "text": "Added New Ones"
+        }
+      ],
+      "subtitleText": "Put Your Action Where You Can See It",
+      "mechanicData": {
+        "lay": {
+          "x0": 596.1,
+          "y0": 455.7,
+          "w": 608.0,
+          "h": 477.9,
+          "size": 1
+        },
+        "board": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.noticeboard.png",
+          "cx": 960.0,
+          "cy": 702.7,
+          "size": 446.0
+        },
+        "figure": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-sticknote.png",
+          "cx": 876.8,
+          "cy": 742.6,
+          "size": 340.7
+        },
+        "notes": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.noteorange.png",
+            "cx": 956,
+            "cy": 572,
+            "size": 75
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.notepurple.png",
+            "cx": 1062,
+            "cy": 572,
+            "size": 74
+          }
+        ],
+        "stops": [
+          0,
+          129.4
+        ],
+        "entryAt": -120,
+        "enterFrom": 60,
+        "hand": [
+          746,
+          0
+        ]
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "08 step up the ladder",
+      "mechanic": "g4-chain",
+      "titleText": "Step Up The Ladder",
+      "buttons": [
+        {
+          "text": "I'm Doing It"
+        }
+      ],
+      "subtitleText": "Progress, Not Perfection",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/08%20STEP%20UP%20THE%20LADDER.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 710.3,
+          "y0": 420.4,
+          "w": 499.7,
+          "h": 496.0,
+          "size": 1
+        },
+        "base": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.graphsix.png",
+          "cx": 960.0,
+          "cy": 666.8,
+          "size": 472.3
+        },
+        "figures": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-holdingarrow.png",
+            "cx": 786.3,
+            "cy": 720.4,
+            "size": 198
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-carrysign.png",
+            "cx": 925.6,
+            "cy": 667.1,
+            "size": 176
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-holdingflag.png",
+            "cx": 1152.0,
+            "cy": 536.6,
+            "size": 185
+          }
+        ],
+        "gaps": [
+          950,
+          950,
+          700
+        ]
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "09 better together",
+      "mechanic": "g4-chain",
+      "titleText": "Better Together",
+      "buttons": [
+        {
+          "text": "We Make A Good Team"
+        }
+      ],
+      "subtitleText": "Support Systems Gives You More Strength",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/09%20BETTER%20TOGETHER.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 520.5,
+          "y0": 439.9,
+          "w": 631.7,
+          "h": 502.1,
+          "size": 1
+        },
+        "base": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.graph3.png",
+          "cx": 966.2,
+          "cy": 742.4,
+          "size": 328.3
+        },
+        "figures": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-pullfriend.png",
+            "cx": 660.4,
+            "cy": 826.3,
+            "size": 236.2
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-sticknote.png",
+            "cx": 859.5,
+            "cy": 730.5,
+            "size": 179
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-midhelp.png",
+            "cx": 953.0,
+            "cy": 642.5,
+            "size": 179
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-toppull.png",
+            "cx": 1038.6,
+            "cy": 563.1,
+            "size": 203
+          }
+        ],
+        "gaps": [
+          900,
+          500,
+          500,
+          600
+        ]
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "10 another sticker",
+      "mechanic": "g4-stamps",
+      "titleText": "Another Sticker",
+      "buttons": [
+        {
+          "text": "Aiming High"
+        }
+      ],
+      "subtitleText": "Keep Adding More",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/10%20ANOTHER%20STICKER.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 494.8,
+          "y0": 484.5,
+          "w": 738.5,
+          "h": 419.1,
+          "size": 1
+        },
+        "card": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2003/goal-03.stampcard.png",
+          "cx": 960.1,
+          "cy": 629.1,
+          "size": 531.8
+        },
+        "pointer": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2003/goal-03.figure-point.png",
+          "cx": 594.9,
+          "cy": 740.9,
+          "size": 300
+        },
+        "cells": [
+          [
+            166,
+            437
+          ],
+          [
+            353,
+            437
+          ],
+          [
+            540,
+            437
+          ]
+        ],
+        "starSize": 60.7
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "11 press the 3c diamond",
+      "mechanic": "g4-star",
+      "titleText": "Press The 3C Diamond",
+      "buttons": [
+        {
+          "text": "The View Is Bright"
+        }
+      ],
+      "subtitleText": "Watch The Climb Light Up",
+      "mechanicData": {
+        "lay": {
+          "x0": 742.9,
+          "y0": 450.1,
+          "w": 434.2,
+          "h": 420.0,
+          "size": 1
+        },
+        "star": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.star.png",
+          "cx": 960.0,
+          "cy": 662.3,
+          "size": 374.2
+        },
+        "hit": {
+          "x": 772.9,
+          "y": 480,
+          "w": 374.2,
+          "h": 360
+        }
+      }
+    },
+    {
+      "g4": true,
+      "adminLabel": "12 keep these close",
+      "mechanic": "g4-notes",
+      "titleText": "Keep These Close",
+      "buttons": [
+        {
+          "text": "Taking Them In"
+        }
+      ],
+      "subtitleText": "Tap To Receive Your Eight Notes",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/12%20KEEP%20THESE%20CLOSE.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 476.5,
+          "y0": 465,
+          "w": 1263.4,
+          "h": 460.7
+        },
+        "pad": {
+          "x": 1475.1,
+          "y": 656.9,
+          "w": 264.8,
+          "h": 268.8,
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynotepad.png"
+        },
+        "padStart": {
+          "x": 976,
+          "y": 575
+        },
+        "padGlowAt": 0.62,
+        "notes": [
+          {
+            "x": 494.7,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
+            "text": "START WHERE YOU STAND",
+            "dy": 7
+          },
+          {
+            "x": 731.9,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
+            "text": "MISS, ADJUST, THROW AGAIN"
+          },
+          {
+            "x": 969.1,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote3.png",
+            "text": "GIVE IT A SQUARE",
+            "dy": 7
+          },
+          {
+            "x": 1206.3,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote4.png",
+            "text": "ANOTHER ROAD, SAME GOAL",
+            "dy": 7
+          },
+          {
+            "x": 476.5,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote4.png",
+            "text": "ONE STEP, THEN THE NEXT"
+          },
+          {
+            "x": 713.7,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote3.png",
+            "text": "BRING SOMEONE ALONG"
+          },
+          {
+            "x": 950.9,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
+            "text": "KEEP AN EYE OUT FOR DOORS"
+          },
+          {
+            "x": 1188.1,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
+            "text": "LET IT MATTER"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "find": "done"
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Take It With You"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "find": "last"
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Another Round"
+          },
+          {
+            "text": "The Team"
+          },
+          {
+            "text": "Over & Out"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -990,7 +990,7 @@ export function startGame(config, container) {
     if (c.scene.soundEffect) await new Promise((res) => playVoice(c.scene.soundEffect, res));
     if (!c.alive()) return;
     if (tb) {
-      const endY = window.innerWidth < 600 ? 14 : (md.descEnd == null ? 56 : md.descEnd);
+      const endY = window.innerWidth < 600 ? (md.descEndMobile == null ? 14 : md.descEndMobile) : (md.descEnd == null ? 56 : md.descEnd);
       c.anim(tb, [{ translate: '0px ' + drop + 'px' }, { translate: '0px ' + endY + 'px' }], { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
       tb.style.translate = '0px ' + endY + 'px';
       await c.sleep(900);
@@ -1332,6 +1332,7 @@ export function startGame(config, container) {
       im.src = resolveAssetUrl(n.src); im.alt = ''; im.draggable = false;
       const t = el('div', 'g4-note-text', wrapN);
       t.textContent = n.text;
+      if (n.fs) t.style.fontSize = n.fs + 'cqw';
       if (n.dy) t.style.top = (20 + n.dy) + '%';
       if (n.tx != null) { t.style.left = n.tx + '%'; t.style.top = n.ty + '%'; t.style.width = n.tw + '%'; t.style.height = n.th + '%'; }
       return wrapN;

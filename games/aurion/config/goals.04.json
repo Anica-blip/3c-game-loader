@@ -71,17 +71,17 @@
       "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/04%20PUTTING%20THE%20PIECES%20THAT%20FIT.mp3",
       "mechanicData": {
         "lay": {
-          "x0": 1229.8,
+          "x0": 1193.4,
           "y0": 383.1,
-          "w": 600.5,
+          "w": 636.9,
           "h": 469.9,
           "size": 0.78
         },
         "p1": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.puzzle1.png",
-          "cx": 1405.5,
-          "cy": 650.4,
-          "size": 333.4
+          "cx": 1387.6,
+          "cy": 641.0,
+          "size": 375.8
         },
         "p2": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.puzzle2.png",
@@ -139,9 +139,10 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.forkroadright.png",
-            "cx": 1050.4,
-            "cy": 702.3,
+            "cx": 1028.3,
+            "cy": 669.9,
             "size": 250,
+            "rot": 6,
             "z": 4
           }
         ],
@@ -311,7 +312,7 @@
         "lay": {
           "x0": 710.3,
           "y0": 414.5,
-          "w": 504.4,
+          "w": 510.4,
           "h": 502.0,
           "size": 1
         },
@@ -336,7 +337,7 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-holdingflag.png",
-            "cx": 1152.6,
+            "cx": 1158.6,
             "cy": 541.7,
             "size": 207.2
           }
@@ -363,9 +364,9 @@
       "mechanicData": {
         "lay": {
           "x0": 520.5,
-          "y0": 446.4,
+          "y0": 459.5,
           "w": 631.7,
-          "h": 495.5,
+          "h": 482.5,
           "size": 1
         },
         "base": {
@@ -383,24 +384,24 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-sticknote.png",
-            "cx": 869.4,
-            "cy": 733.7,
+            "cx": 874.6,
+            "cy": 728.1,
+            "size": 179.0,
+            "rot": 17
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-midhelp.png",
+            "cx": 979.0,
+            "cy": 645.8,
             "size": 179.0,
             "rot": 12
           },
           {
-            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-midhelp.png",
-            "cx": 969.6,
-            "cy": 645.4,
-            "size": 179.0,
-            "rot": 11
-          },
-          {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2004/goal-04.figure-toppull.png",
-            "cx": 1062.8,
-            "cy": 565.7,
-            "size": 194.9,
-            "rot": 14
+            "cx": 1076.8,
+            "cy": 572.8,
+            "size": 182.7,
+            "rot": 20
           }
         ],
         "gaps": [

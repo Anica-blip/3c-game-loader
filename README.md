@@ -74,8 +74,8 @@ It began as a card-flip framework. That card game became its own app, [3c-card-g
 ## 🔐 Security and Privacy
 
 - Players do not sign in. The games have no accounts and no database.
-- The admin editors need a GitHub personal access token to open. The token is pasted once, kept only in the owner's browser, and used to read and update the game's config files in this repository through GitHub. Without the owner's token, nothing in the repository can be changed.
-- A game's config can also be exported from the editor as a JSON file.
+- The admin editors need a GitHub personal access token to open. The token is pasted once, kept only in the owner's browser, and used to read the game's config files from this repository.
+- Changes are not written back by the editor. A game's config is exported from the editor as a JSON file, then copied into the repository by hand.
 - No tokens or keys are stored in this repository.
 
 ---

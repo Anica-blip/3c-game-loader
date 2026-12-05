@@ -1059,7 +1059,7 @@ export function startGame(config, container) {
     sfx.play('popSoft');
     ball.style.opacity = '1'; fig.style.opacity = '1';
     c.anim(ball, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, fill: 'forwards' });
-    await c.anim(fig, [{ opacity: 0, translate: `${-20 * k}px 0px` }, { opacity: 1, translate: '0px 0px' }], { duration: 700, fill: 'forwards' });
+    await c.anim(fig, [{ opacity: 0, translate: `${-20 * k}px 0px` }, { opacity: 1, translate: '0px 0px' }], { duration: 700 });
     await c.sleep(800);
 
     const tries = md.tries || [0.25, 0.55, 1];
@@ -1171,7 +1171,7 @@ export function startGame(config, container) {
     await c.sleep(300);
     sfx.play('popSoft');
     fig.style.opacity = '1';
-    await c.anim(fig, [{ opacity: 0, translate: `${-20 * k}px 0px` }, { opacity: 1, translate: '0px 0px' }], { duration: 700, fill: 'forwards' });
+    await c.anim(fig, [{ opacity: 0, translate: `${-20 * k}px 0px` }, { opacity: 1, translate: '0px 0px' }], { duration: 700 });
     await c.sleep(800);
 
     // the first two are laid by the figure
@@ -1185,31 +1185,29 @@ export function startGame(config, container) {
       await c.sleep(i === 0 ? 650 : 800);
     }
 
-    // the rest are carried up the middle of the arrow along the path, smaller with the perspective
+    // the rest are laid by the figure too: it works its way up the arrow, smaller with the perspective, laying each tile
+    const F = md.figure, P0 = P[0];
+    fig.style.transformOrigin = `${((P0.x - (F.cx - F.size / 2)) / F.size * 100).toFixed(1)}% ${((P0.y - (F.cy - F.size / 2)) / F.size * 100).toFixed(1)}%`;
+    const figAt = (i) => ({ x: (P[i].x - P0.x) * k, y: (P[i].y - P0.y) * k, s: Math.max(0.3, P[i].s / P0.s) });
+    let cur = { x: 0, y: 0, s: 1 };
     for (let i = 2; i < P.length; i++) {
-      const pts = P.slice(1, i + 1);
-      const seg = [];
-      let total = 0;
-      for (let j = 1; j < pts.length; j++) { const d = Math.hypot(pts[j].x - pts[j - 1].x, pts[j].y - pts[j - 1].y); seg.push(d); total += d; }
-      const t = tiles[i];
-      t.style.zIndex = '30';
-      t.style.opacity = '1';
-      let crossed = 0;
-      const place = (e) => {
-        let d = e * total, j = 0;
-        while (j < seg.length - 1 && d > seg[j]) { d -= seg[j]; j++; }
-        const u = seg[j] ? Math.min(1, d / seg[j]) : 1;
-        const x = pts[j].x + (pts[j + 1].x - pts[j].x) * u, y = pts[j].y + (pts[j + 1].y - pts[j].y) * u;
-        const s = pts[j].s + (pts[j + 1].s - pts[j].s) * u;
-        t.style.translate = `${(x - P[i].x) * k}px ${(y - P[i].y) * k}px`;
-        t.style.scale = String(s / P[i].s);
-        if (j > crossed) { crossed = j; sfx.play('tick'); }
+      const from = cur;
+      const goal = figAt(i);
+      const step = (e) => {
+        const x = from.x + (goal.x - from.x) * e, s = from.s + (goal.s - from.s) * e;
+        const y = from.y + (goal.y - from.y) * e - Math.sin(e * Math.PI) * 14 * k * s;
+        fig.style.translate = `${x}px ${y}px`; fig.style.scale = String(s);
       };
-      place(0);
-      await c.tween(520 + 110 * (i - 1), (u) => place(easeInOut(u)));
-      t.style.translate = '0px 0px'; t.style.scale = '1'; t.style.zIndex = String(2 + i);
       sfx.play('tick');
-      await c.sleep(160);
+      await c.tween(620, (u) => step(easeInOut(u)));
+      cur = goal;
+      await c.tween(360, (u) => { fig.style.translate = `${cur.x}px ${cur.y + Math.sin(u * Math.PI) * 6 * k * cur.s}px`; });
+      fig.style.translate = `${cur.x}px ${cur.y}px`;
+      tiles[i].style.opacity = '1';
+      sfx.play('stick');
+      await c.anim(tiles[i], [{ opacity: 0, translate: `0px ${-40 * k * cur.s}px` }, { opacity: 1, translate: '0px 0px' }], { duration: 420, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'forwards' });
+      sfx.play('tick');
+      await c.sleep(260);
     }
     await c.sleep(900);
     c.reveal();

@@ -1,4 +1,5 @@
 {
+  "build": "r3",
   "_repoPath": "Repo path: games/aurion/config/goals.05.json (JSON has no comments, so this first line is a label only)",
   "gameType": "aurion-goal05",
   "inheritFrom": "goals.01",
@@ -304,9 +305,9 @@
       "subtitleText": "A Road Is Built One Piece At A Time",
       "mechanicData": {
         "lay": {
-          "x0": 637.1,
+          "x0": 682.4,
           "y0": 439.5,
-          "w": 658.9,
+          "w": 613.6,
           "h": 451.0,
           "size": 1
         },
@@ -318,51 +319,36 @@
         },
         "figure": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figure-laytile-empty.png",
-          "cx": 775.0,
-          "cy": 724.0,
+          "cx": 820.3,
+          "cy": 732.0,
           "size": 250
         },
         "tile": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.tile.png",
         "path": [
           {
-            "x": 848.1,
-            "y": 796.3,
+            "x": 893.4,
+            "y": 804.3,
             "s": 100.0
           },
           {
-            "x": 940.8,
-            "y": 747.7,
+            "x": 935.3,
+            "y": 765.0,
+            "s": 96.9
+          },
+          {
+            "x": 986.0,
+            "y": 731.1,
             "s": 93.8
           },
           {
-            "x": 996.4,
-            "y": 699.0,
+            "x": 1030.6,
+            "y": 689.5,
+            "s": 90.9
+          },
+          {
+            "x": 1064.4,
+            "y": 638.7,
             "s": 88.0
-          },
-          {
-            "x": 1028.8,
-            "y": 654.1,
-            "s": 82.6
-          },
-          {
-            "x": 1061.3,
-            "y": 601.7,
-            "s": 77.5
-          },
-          {
-            "x": 1107.6,
-            "y": 556.8,
-            "s": 72.7
-          },
-          {
-            "x": 1158.6,
-            "y": 526.9,
-            "s": 68.2
-          },
-          {
-            "x": 1181.8,
-            "y": 515.6,
-            "s": 64.0
           }
         ]
       }
@@ -423,9 +409,9 @@
       "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/09%20BEING%20PULLED%20AWAY.mp3",
       "mechanicData": {
         "lay": {
-          "x0": 349.7,
+          "x0": 363.4,
           "y0": 427.1,
-          "w": 1256.2,
+          "w": 1201.2,
           "h": 491.0,
           "size": 1
         },
@@ -439,7 +425,7 @@
         "notes": [
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
-            "cx": 491.3,
+            "cx": 485.6,
             "cy": 573.4,
             "size": 221.0,
             "head": "The Pull",
@@ -447,7 +433,7 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
-            "cx": 1483.5,
+            "cx": 1442.2,
             "cy": 573.4,
             "size": 221.0,
             "head": "The Push",
@@ -455,7 +441,7 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote3.png",
-            "cx": 471.9,
+            "cx": 485.6,
             "cy": 795.7,
             "size": 221.0,
             "head": "Quiet Days",
@@ -463,7 +449,7 @@
           },
           {
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote4.png",
-            "cx": 1441.7,
+            "cx": 1442.2,
             "cy": 795.7,
             "size": 221.0,
             "head": "Distractions",
@@ -539,37 +525,37 @@
       "subtitleText": "You're On The Right Track",
       "mechanicData": {
         "lay": {
-          "x0": 282.1,
+          "x0": 435.1,
           "y0": 420.6,
-          "w": 900.8,
+          "w": 1049.8,
           "h": 496.5,
           "size": 1
         },
         "book": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.bulbnotebook.png",
-          "cx": 509.5,
+          "cx": 961.9,
           "cy": 669.2,
           "size": 449.3
         },
         "carry": {
           "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figures-carrygoal.png",
-          "cx": 959.7,
+          "cx": 961.7,
           "cy": 689.0,
           "size": 409.0
         },
         "gem": {
-          "x": 497.9,
+          "x": 950.3,
           "y": 569.4,
           "r": 26
         },
         "hit": {
-          "x": 306.1,
+          "x": 758.5,
           "y": 444.6,
           "w": 403.1,
           "h": 448.5
         },
-        "fromDx": -450.2,
-        "walkMs": 2800
+        "fromDx": -300,
+        "walkMs": 3200
       }
     },
     {
@@ -610,7 +596,8 @@
             "w": 237.2,
             "h": 190.7,
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
-            "text": "EASY TO IMAGINE, TEST IT"
+            "text": "EASY TO IMAGINE, TEST IT",
+            "dy": 5
           },
           {
             "x": 731.9,
@@ -618,7 +605,8 @@
             "w": 237.2,
             "h": 190.7,
             "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
-            "text": "IMPORTANT BEFORE URGENT"
+            "text": "IMPORTANT BEFORE URGENT",
+            "dy": 5
           },
           {
             "x": 969.1,

@@ -262,7 +262,7 @@ function mergeInherited(base, ov) {
   return merged;
 }
 
-const G5_BUILD = 'r3';
+const G5_BUILD = 'r4';
 
 export function startGame(config, container) {
   try {
@@ -1175,29 +1175,23 @@ export function startGame(config, container) {
     await c.anim(arrow, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, fill: 'forwards' });
     arrow.style.opacity = '1';
     await c.sleep(300);
+    // the figure lays the tiles from beside the road: its hands hold each tile at the back edge of the road,
+    // then the tile drops onto its place and the figure moves on, scaled with the perspective, with the next tile
+    const F = md.figure, P0 = P[0], H0 = md.hand0, HD = md.hand;
+    fig.style.transformOrigin = `${((H0.x - (F.cx - F.size / 2)) / F.size * 100).toFixed(1)}% ${((H0.y - (F.cy - F.size / 2)) / F.size * 100).toFixed(1)}%`;
+    const figAt = (i) => ({ x: (HD[i].x - H0.x) * k, y: (HD[i].y - H0.y) * k, s: Math.max(0.3, P[i].s / P0.s) });
+    let cur = figAt(0);
+    fig.style.translate = `${cur.x}px ${cur.y}px`;
     sfx.play('popSoft');
     fig.style.opacity = '1';
-    await c.anim(fig, [{ opacity: 0, translate: `${-20 * k}px 0px` }, { opacity: 1, translate: '0px 0px' }], { duration: 700 });
+    await c.anim(fig, [{ opacity: 0, translate: `${cur.x - 20 * k}px ${cur.y}px` }, { opacity: 1, translate: `${cur.x}px ${cur.y}px` }], { duration: 700 });
     await c.sleep(800);
 
-    // the figure lays the first tile
-    const F = md.figure, P0 = P[0];
-    fig.style.transformOrigin = `${((P0.x - (F.cx - F.size / 2)) / F.size * 100).toFixed(1)}% ${((P0.y - (F.cy - F.size / 2)) / F.size * 100).toFixed(1)}%`;
-    c.anim(fig, [{ translate: '0px 0px' }, { translate: `${3 * k}px ${6 * k}px` }, { translate: '0px 0px' }], { duration: 560, easing: 'ease-in-out' });
-    await c.sleep(200);
-    tiles[0].style.opacity = '1';
-    sfx.play('stick');
-    await c.anim(tiles[0], [{ opacity: 0, translate: `0px ${-50 * k}px` }, { opacity: 1, translate: '0px 0px' }], { duration: 480, easing: 'cubic-bezier(.3,.9,.4,1)', fill: 'forwards' });
-    sfx.play('tick');
-    await c.sleep(700);
-
-    // then it takes the next tile in its hands, carries it up the road, lays it, and goes back for another
-    const figAt = (i) => ({ x: (P[i].x - P0.x) * k, y: (P[i].y - P0.y) * k, s: Math.max(0.3, P[i].s / P0.s) });
-    let cur = { x: 0, y: 0, s: 1 };
-    for (let i = 1; i < P.length; i++) {
+    for (let i = 0; i < P.length; i++) {
       const from = cur, goal = figAt(i), t = tiles[i];
+      // the tile sits in the hands: its centre follows the hands (x, y = where the hands are, s = size of the figure)
       const hand = (x, y, s, lift) => {
-        t.style.translate = `${(P0.x - P[i].x) * k + x}px ${(P0.y - P[i].y) * k + y - lift * k * s}px`;
+        t.style.translate = `${(H0.x - P[i].x) * k + x}px ${(H0.y - P[i].y) * k + y - lift * k * s}px`;
         t.style.scale = String(s * P0.s / P[i].s);
       };
       t.style.zIndex = '7';
@@ -1205,25 +1199,33 @@ export function startGame(config, container) {
       sfx.play('popSoft');
       await c.tween(320, (u) => { t.style.opacity = String(u); });
       t.style.opacity = '1';
+      if (i > 0) {
+        sfx.play('tick');
+        await c.tween(700, (u) => {
+          const e = easeInOut(u);
+          const x = from.x + (goal.x - from.x) * e, s = from.s + (goal.s - from.s) * e;
+          const y = from.y + (goal.y - from.y) * e - Math.sin(e * Math.PI) * 14 * k * s;
+          fig.style.translate = `${x}px ${y}px`; fig.style.scale = String(s);
+          hand(x, y, s, 24);
+        });
+        cur = goal;
+        fig.style.translate = `${cur.x}px ${cur.y}px`;
+      }
+      await c.sleep(250);
+      // the tile drops from the hands onto the road
+      const sx = (H0.x - P[i].x) * k + cur.x, sy = (H0.y - P[i].y) * k + cur.y - 24 * k * cur.s, ss = cur.s * P0.s / P[i].s;
       sfx.play('tick');
-      await c.tween(700, (u) => {
-        const e = easeInOut(u);
-        const x = from.x + (goal.x - from.x) * e, s = from.s + (goal.s - from.s) * e;
-        const y = from.y + (goal.y - from.y) * e - Math.sin(e * Math.PI) * 14 * k * s;
-        fig.style.translate = `${x}px ${y}px`; fig.style.scale = String(s);
-        hand(x, y, s, 24);
-      });
-      cur = goal;
-      fig.style.translate = `${cur.x}px ${cur.y}px`;
-      await c.tween(300, (u) => {
-        const dip = Math.sin(u * Math.PI) * 6 * k * cur.s;
+      await c.tween(420, (u) => {
+        const e = u * u;
+        t.style.translate = `${sx * (1 - e)}px ${sy * (1 - e)}px`;
+        t.style.scale = String(ss + (1 - ss) * e);
+        const dip = Math.sin(Math.min(1, u * 1.4) * Math.PI) * 5 * k * cur.s;
         fig.style.translate = `${cur.x}px ${cur.y + dip}px`;
-        hand(cur.x, cur.y + dip, cur.s, 24 * (1 - easeInOut(u)));
       });
       fig.style.translate = `${cur.x}px ${cur.y}px`;
       t.style.translate = '0px 0px'; t.style.scale = '1'; t.style.zIndex = String(2 + i);
       sfx.play('stick');
-      await c.sleep(380);
+      await c.sleep(420);
     }
     await c.sleep(900);
     c.reveal();

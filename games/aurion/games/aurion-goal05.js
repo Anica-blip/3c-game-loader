@@ -262,7 +262,13 @@ function mergeInherited(base, ov) {
   return merged;
 }
 
+const G5_BUILD = 'r3';
+
 export function startGame(config, container) {
+  try {
+    if (config && config.build !== G5_BUILD) console.error(`[aurion-goal05] FILES DO NOT MATCH: aurion-goal05.js is build ${G5_BUILD}, goals.05.json is build ${config && config.build ? config.build : '(old, no build tag)'}. Replace both files and hard-refresh.`);
+    else console.info(`[aurion-goal05] build ${G5_BUILD}: js and config match`);
+  } catch (e) { /* never block the game */ }
   let sceneIndex = 0;
   let sceneToken = 0;
   let ambientAudio = null;

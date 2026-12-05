@@ -1,5 +1,5 @@
 {
-  "build": "r3",
+  "build": "r4",
   "_repoPath": "Repo path: games/aurion/config/goals.05.json (JSON has no comments, so this first line is a label only)",
   "gameType": "aurion-goal05",
   "inheritFrom": "goals.01",
@@ -326,31 +326,57 @@
         "tile": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.tile.png",
         "path": [
           {
-            "x": 893.4,
-            "y": 804.3,
+            "x": 896.6,
+            "y": 787.5,
             "s": 100.0
           },
           {
-            "x": 935.3,
-            "y": 765.0,
+            "x": 945.9,
+            "y": 758.8,
             "s": 96.9
           },
           {
-            "x": 986.0,
-            "y": 731.1,
+            "x": 995.7,
+            "y": 729.3,
             "s": 93.8
           },
           {
-            "x": 1030.6,
-            "y": 689.5,
+            "x": 1035.2,
+            "y": 688.3,
             "s": 90.9
           },
           {
-            "x": 1064.4,
-            "y": 638.7,
+            "x": 1064.5,
+            "y": 638.9,
             "s": 88.0
           }
-        ]
+        ],
+        "hand": [
+          {
+            "x": 870.4,
+            "y": 760.7
+          },
+          {
+            "x": 919.6,
+            "y": 732.0
+          },
+          {
+            "x": 968.8,
+            "y": 701.9
+          },
+          {
+            "x": 1005.6,
+            "y": 658.2
+          },
+          {
+            "x": 1034.6,
+            "y": 608.4
+          }
+        ],
+        "hand0": {
+          "x": 893.4,
+          "y": 804.3
+        }
       }
     },
     {

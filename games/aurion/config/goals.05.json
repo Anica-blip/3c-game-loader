@@ -1,0 +1,705 @@
+{
+  "_repoPath": "Repo path: games/aurion/config/goals.05.json (JSON has no comments, so this first line is a label only)",
+  "gameType": "aurion-goal05",
+  "inheritFrom": "goals.01",
+  "inheritGlobals": [
+    "background",
+    "ambientSound",
+    "ambientVolume"
+  ],
+  "sfxVolume": 0.8,
+  "sfx": {},
+  "credits": "Design and development\nClaude (Anthropic)\n\nHosting\nGitHub Pages\n\nArtwork\nAnimated Text Design\nAurion hero image, ChatGPT & Canva Create\nBackground and images, Canva Create\n\nVoice\nElevenLabs, voiceover\nMagic Hour, Aurion lip sync\n\nCreative direction\nCasey, Creative Director\n\nProducer & Creator\nAnica",
+  "decisions": [
+    {
+      "inherit": {
+        "match": "landing page",
+        "orIndex": 0
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Ready"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "match": "consent page",
+        "orIndex": 1
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Step In"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "mechanic": "door",
+        "orIndex": 2
+      },
+      "override": {
+        "titleText": "Something Is Waiting",
+        "subtitleText": "Check What's Inside",
+        "subtitleColor": "#ffffff",
+        "mechanicData": {
+          "revealImage": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.reachgoal.png"
+        },
+        "buttons": [
+          {
+            "text": "Show Me The Way"
+          }
+        ]
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "04 what you'll meet on the way",
+      "mechanic": "g5-stickers",
+      "titleText": "What You'll Meet On The Way",
+      "buttons": [
+        {
+          "text": "Taken Note"
+        }
+      ],
+      "descText": "A goal is easy to picture\nand harder to walk.\nHere is what the road is like,\nand what helps along it.",
+      "mechanicData": {
+        "lay": {
+          "x0": 169.6,
+          "y0": 327.6,
+          "w": 1651.4,
+          "h": 571.1,
+          "size": 1
+        },
+        "items": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-progress.png",
+            "cx": 440.5,
+            "cy": 439.6,
+            "size": 449.3,
+            "side": "L"
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-learningslowly.png",
+            "cx": 1475.3,
+            "cy": 470.5,
+            "size": 380.2,
+            "side": "R"
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-brave.png",
+            "cx": 305.2,
+            "cy": 768.0,
+            "size": 218.9,
+            "side": "L"
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-playful.png",
+            "cx": 1216.5,
+            "cy": 756.8,
+            "size": 334.1,
+            "side": "R"
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-reflect.png",
+            "cx": 690.6,
+            "cy": 749.2,
+            "size": 241.9,
+            "side": "L"
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-curious.png",
+            "cx": 1651.0,
+            "cy": 762.0,
+            "size": 280.0,
+            "side": "R"
+          }
+        ],
+        "desc": {
+          "x": 700,
+          "y": 430,
+          "w": 520,
+          "h": 170,
+          "fs": 27
+        },
+        "slide": 280,
+        "mobile": {
+          "lay": {
+            "x0": 0,
+            "y0": 0,
+            "w": 400,
+            "h": 540,
+            "size": 1
+          },
+          "items": [
+            {
+              "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-progress.png",
+              "cx": 100,
+              "cy": 70,
+              "size": 190,
+              "side": "L"
+            },
+            {
+              "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-learningslowly.png",
+              "cx": 300,
+              "cy": 70,
+              "size": 190,
+              "side": "R"
+            },
+            {
+              "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-brave.png",
+              "cx": 100,
+              "cy": 222,
+              "size": 190,
+              "side": "L"
+            },
+            {
+              "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-playful.png",
+              "cx": 300,
+              "cy": 222,
+              "size": 190,
+              "side": "R"
+            },
+            {
+              "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-reflect.png",
+              "cx": 100,
+              "cy": 432,
+              "size": 190,
+              "side": "L"
+            },
+            {
+              "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-curious.png",
+              "cx": 300,
+              "cy": 432,
+              "size": 190,
+              "side": "R"
+            }
+          ],
+          "slide": 140
+        }
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "05 looks simple, right?",
+      "mechanic": "g5-ramp",
+      "titleText": "Looks Simple, Right?",
+      "buttons": [
+        {
+          "text": "I Am Learning"
+        }
+      ],
+      "subtitleText": "Trying To Get The Ball Rolling",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/05%20LOOKS%20SIMPLE%2C%20RIGHT%3F.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 497.9,
+          "y0": 394.8,
+          "w": 1349.6,
+          "h": 550.8,
+          "size": 1
+        },
+        "ramp": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.ramp.png",
+          "cx": 986.0,
+          "cy": 693.0,
+          "size": 632
+        },
+        "figure": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figure-pushball.png",
+          "cx": 620.7,
+          "cy": 785.5,
+          "size": 282.2,
+          "pivot": "55% 97%"
+        },
+        "ball": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.ball.png",
+          "cx": 778.8,
+          "cy": 779.1,
+          "size": 172.8
+        },
+        "sticker": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.sticker-reflect.png",
+          "cx": 1617.2,
+          "cy": 637.7,
+          "size": 437.8
+        },
+        "path": {
+          "start": {
+            "x": 778.8,
+            "y": 779.1
+          },
+          "end": {
+            "x": 1083.2,
+            "y": 551.5
+          }
+        },
+        "ballR": 82.3,
+        "tries": [
+          0.25,
+          0.55,
+          1.0
+        ],
+        "spin": 0.6
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "06 where do i start?",
+      "mechanic": "g5-trio",
+      "titleText": "Where Do I Start?",
+      "buttons": [
+        {
+          "text": "Important First"
+        }
+      ],
+      "subtitleText": "The Road Feels Too Long Ahead",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/06%20WHERE%20DO%20I%20START%3F.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 446.3,
+          "y0": 446.1,
+          "w": 1013.5,
+          "h": 451.6,
+          "size": 1
+        },
+        "figures": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figure-stuck.png",
+            "cx": 621.0,
+            "cy": 738.9,
+            "size": 305.3,
+            "fromDx": 363.8
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figure-confused.png",
+            "cx": 1330.0,
+            "cy": 697.2,
+            "size": 357.1,
+            "fromDx": -345.2
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figure-overwhelmed.png",
+            "cx": 984.8,
+            "cy": 670.2,
+            "size": 414.7
+          }
+        ]
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "07 the first tile",
+      "mechanic": "g5-road",
+      "titleText": "The First Tile",
+      "buttons": [
+        {
+          "text": "First Tiles Laid"
+        }
+      ],
+      "subtitleText": "A Road Is Built One Piece At A Time",
+      "mechanicData": {
+        "lay": {
+          "x0": 637.1,
+          "y0": 439.5,
+          "w": 658.9,
+          "h": 451.0,
+          "size": 1
+        },
+        "arrow": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.roadarrow.png",
+          "cx": 1037.0,
+          "cy": 665.0,
+          "size": 470
+        },
+        "figure": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figure-laytile-empty.png",
+          "cx": 775.0,
+          "cy": 724.0,
+          "size": 250
+        },
+        "tile": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.tile.png",
+        "path": [
+          {
+            "x": 848.1,
+            "y": 796.3,
+            "s": 100.0
+          },
+          {
+            "x": 940.8,
+            "y": 747.7,
+            "s": 93.8
+          },
+          {
+            "x": 996.4,
+            "y": 699.0,
+            "s": 88.0
+          },
+          {
+            "x": 1028.8,
+            "y": 654.1,
+            "s": 82.6
+          },
+          {
+            "x": 1061.3,
+            "y": 601.7,
+            "s": 77.5
+          },
+          {
+            "x": 1107.6,
+            "y": 556.8,
+            "s": 72.7
+          },
+          {
+            "x": 1158.6,
+            "y": 526.9,
+            "s": 68.2
+          },
+          {
+            "x": 1181.8,
+            "y": 515.6,
+            "s": 64.0
+          }
+        ]
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "08 keep your balance",
+      "mechanic": "g5-balance",
+      "titleText": "Keep Your Balance",
+      "buttons": [
+        {
+          "text": "I Maintain Balanced"
+        }
+      ],
+      "subtitleText": "Working Hard And Steady",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/08%20KEEP%20YOUR%20BALANCE.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 249.8,
+          "y0": 430.2,
+          "w": 1405.5,
+          "h": 464.8,
+          "size": 1
+        },
+        "rope": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.tightrope.png",
+          "cx": 469.6,
+          "cy": 669.5,
+          "size": 391.7
+        },
+        "chart": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.energychart.png",
+          "cx": 1452.1,
+          "cy": 670.2,
+          "size": 432.0
+        },
+        "runner": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.runner.png",
+          "cx": 969.7,
+          "cy": 672.3,
+          "size": 397.4
+        },
+        "midX": 969.7,
+        "pivot": "44% 68%"
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "09 being pulled away",
+      "mechanic": "g5-pull",
+      "titleText": "Being Pulled Away",
+      "buttons": [
+        {
+          "text": "Eyes On The Goal"
+        }
+      ],
+      "subtitleText": "Patience Is Part Of The Process",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/09%20BEING%20PULLED%20AWAY.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 349.7,
+          "y0": 427.1,
+          "w": 1256.2,
+          "h": 491.0,
+          "size": 1
+        },
+        "figure": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figures-pullrope.png",
+          "cx": 959.8,
+          "cy": 665.9,
+          "size": 443.5,
+          "pivot": "50% 92%"
+        },
+        "notes": [
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
+            "cx": 491.3,
+            "cy": 573.4,
+            "size": 221.0,
+            "head": "The Pull",
+            "msg": "Something grabs your time. Kids, work, a message that needs an answer."
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
+            "cx": 1483.5,
+            "cy": 573.4,
+            "size": 221.0,
+            "head": "The Push",
+            "msg": "Something nudges you off course. Mr Comfort Zone offers the sofa, or your own mind says stop."
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote3.png",
+            "cx": 471.9,
+            "cy": 795.7,
+            "size": 221.0,
+            "head": "Quiet Days",
+            "msg": "You work alone and nothing seems to change. Quiet days still count."
+          },
+          {
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote4.png",
+            "cx": 1441.7,
+            "cy": 795.7,
+            "size": 221.0,
+            "head": "Distractions",
+            "msg": "Something bright turns your head and the hour is gone. Bright things are built to do exactly that."
+          }
+        ]
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "10 one more sticker",
+      "mechanic": "g5-stamps",
+      "titleText": "One More Sticker",
+      "buttons": [
+        {
+          "text": "Another One In"
+        }
+      ],
+      "subtitleText": "Your Board Is Filling Up",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/10%20ONE%20MORE%20STICKER.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 503.0,
+          "y0": 495.1,
+          "w": 699.9,
+          "h": 408.7,
+          "size": 1
+        },
+        "card": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2003/goal-03.stampcard.png",
+          "cx": 960.5,
+          "cy": 625.5,
+          "size": 467.0
+        },
+        "pointer": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2003/goal-03.figure-point.png",
+          "cx": 603.8,
+          "cy": 740.9,
+          "size": 300.7
+        },
+        "cells": [
+          [
+            166,
+            437
+          ],
+          [
+            353,
+            437
+          ],
+          [
+            540,
+            437
+          ],
+          [
+            727,
+            437
+          ]
+        ],
+        "starSize": 53.3,
+        "pre": 3
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "11 tap the 3c diamond",
+      "mechanic": "g5-diamond",
+      "titleText": "Tap The 3C Diamond",
+      "buttons": [
+        {
+          "text": "Goal In Sight"
+        }
+      ],
+      "subtitleText": "You're On The Right Track",
+      "mechanicData": {
+        "lay": {
+          "x0": 282.1,
+          "y0": 420.6,
+          "w": 900.8,
+          "h": 496.5,
+          "size": 1
+        },
+        "book": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.bulbnotebook.png",
+          "cx": 509.5,
+          "cy": 669.2,
+          "size": 449.3
+        },
+        "carry": {
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/goal-05.figures-carrygoal.png",
+          "cx": 959.7,
+          "cy": 689.0,
+          "size": 409.0
+        },
+        "gem": {
+          "x": 497.9,
+          "y": 569.4,
+          "r": 26
+        },
+        "hit": {
+          "x": 306.1,
+          "y": 444.6,
+          "w": 403.1,
+          "h": 448.5
+        },
+        "fromDx": -450.2,
+        "walkMs": 2800
+      }
+    },
+    {
+      "g5": true,
+      "adminLabel": "12 eight notes for the road",
+      "mechanic": "g5-notes",
+      "titleText": "Eight Notes For The Road",
+      "buttons": [
+        {
+          "text": "I Learn As I Go"
+        }
+      ],
+      "subtitleText": "Tap The Pad To Receive Them",
+      "soundEffect": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2005/12%20EIGHT%20NOTES%20FOR%20THE%20ROAD.mp3",
+      "mechanicData": {
+        "lay": {
+          "x0": 476.5,
+          "y0": 465,
+          "w": 1263.4,
+          "h": 460.7
+        },
+        "pad": {
+          "x": 1475.1,
+          "y": 656.9,
+          "w": 264.8,
+          "h": 268.8,
+          "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynotepad.png"
+        },
+        "padStart": {
+          "x": 976,
+          "y": 575
+        },
+        "padGlowAt": 0.62,
+        "notes": [
+          {
+            "x": 494.7,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
+            "text": "EASY TO IMAGINE, TEST IT"
+          },
+          {
+            "x": 731.9,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
+            "text": "IMPORTANT BEFORE URGENT"
+          },
+          {
+            "x": 969.1,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote3.png",
+            "text": "LAY ONE TILE TODAY"
+          },
+          {
+            "x": 1206.3,
+            "y": 465,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote4.png",
+            "text": "WOBBLING IS NOT FALLING"
+          },
+          {
+            "x": 476.5,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote4.png",
+            "text": "MAKE THE STEP SMALLER"
+          },
+          {
+            "x": 713.7,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote3.png",
+            "text": "PULLED AWAY? COME BACK"
+          },
+          {
+            "x": 950.9,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote2.png",
+            "text": "QUIET DAYS STILL COUNT"
+          },
+          {
+            "x": 1188.1,
+            "y": 679.1,
+            "w": 237.2,
+            "h": 190.7,
+            "src": "https://games.3c-public-library.org/interactive%20games/aurion%20games/goals%2002/goal-02.stickynote1.png",
+            "text": "EYES ON THE GOAL"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "find": "done"
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Take It With You"
+          }
+        ]
+      }
+    },
+    {
+      "inherit": {
+        "find": "last"
+      },
+      "override": {
+        "buttons": [
+          {
+            "text": "Another Round"
+          },
+          {
+            "text": "The Team"
+          },
+          {
+            "text": "Over & Out"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -104,7 +104,7 @@
 .g5-backdrop { position: fixed; inset: 0; z-index: 900; background: rgba(12, 4, 32, .62); cursor: pointer; }
 .g5-open {
   position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 901;
-  width: min(88vw, 500px); aspect-ratio: 1; container-type: inline-size; pointer-events: none;
+  width: min(78vw, 430px); aspect-ratio: 1; container-type: inline-size; pointer-events: none;
 }
 .g5-open-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .g5-open-text {
@@ -112,7 +112,7 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   font-family: 'Patrick Hand', 'Comic Sans MS', cursive; color: #2b2438; rotate: 12.77deg; overflow: hidden;
 }
-.g5-open-head { font-size: 8cqw; line-height: 1.05; margin-bottom: 2.2cqw; text-transform: uppercase; overflow-wrap: anywhere; max-width: 100%; }
+.g5-open-head { font-size: 9.6cqw; line-height: 1.05; margin-bottom: 2.2cqw; text-transform: uppercase; overflow-wrap: anywhere; max-width: 100%; }
 .g5-open-msg { font-size: 6.2cqw; line-height: 1.2; }
 
 /* the diamond on the bulb */

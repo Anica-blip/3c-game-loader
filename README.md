@@ -40,7 +40,7 @@ The front door (`index.html`) explains the loader and gives the owner a sign-in.
 - 🌟 **Aurion challenges** — Aurion-narrated learning challenges with no score, built from a set of mechanics: door, word picker, sorting, spin wheel and reveal cards. Each series has its own folder under `games/aurion/`, so one series never shares or mixes code with another.
 - 🏄 **Maverick Surfboard** — a separate challenge built on scored decisions, in `games/maverick-surfboard/`.
 - 🧩 **Series template** — a proven starting folder for a new Aurion series, in `games/aurion/_template/` (see its own [README](games/aurion/_template/README.md)).
-- 🃏 **Earlier mini-games** — the loader's first modules: bingo grid, category cards, quadrant reveal, spin wheel, tower of cups and vault door. They are not linked from any page and are due for a clean-up.
+- 🃏 **Mechanic starting points** — standalone mini-games kept as starting points for new mechanics: bingo grid, category cards, quadrant reveal, spin wheel, tower of cups and vault door. They are not linked from any page.
 - 🛠️ **Admin** — an owner-only sign-in, an admin hub and an editor for each series, for building and editing a game's config without touching code.
 
 ### Folder structure
@@ -54,10 +54,9 @@ The front door (`index.html`) explains the loader and gives the owner a sign-in.
 | `games/aurion/` | The Aurion series, each in its own folder, with the shared default artwork, the admin editor and the `_template` |
 | `games/maverick-surfboard/` | The Maverick Surfboard challenge, with its own admin editor |
 | `games/setting-the-stage/` | A neutral master copy of the admin editor, used to start an editor for a new character |
-| `games/` (loose files) | The earlier mini-games |
+| `games/` (loose files) | The mini-games kept as starting points for new mechanics |
 | `loader.js` | The shared loader every game page uses |
 | `shared/` and `static/` | Logo, favicon, diamond image and general artwork |
-| `main.js` and `admin/` | Leftovers of the original card-flip framework, no longer linked from the front door |
 
 ---
 

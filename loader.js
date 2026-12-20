@@ -11,11 +11,14 @@ class ConfigManager {
   static async fetchConfigFromUrlOrName() {
     const urlParams = this.getUrlParams();
     const configUrl = urlParams.get('configUrl');
-    const configName = urlParams.get('configName') || 'card-flip';
+    const configName = urlParams.get('configName');
 
     try {
       if (configUrl) {
         return await this.fetchFromUrl(configUrl);
+      }
+      if (!configName) {
+        throw new Error('No game chosen: add ?configName=<name> to the address');
       }
       return await this.fetchFromName(configName);
     } catch (error) {

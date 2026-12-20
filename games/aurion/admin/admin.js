@@ -1,22 +1,10 @@
 // Repo path: games/aurion/admin/admin.js
-
-const REPO_OWNER = 'Anica-blip';
-const REPO_NAME = '3c-game-loader';
-const PAT_STORAGE_KEY = 'gameAdminPAT';
-const DEFAULT_THEME = 'aurion';
-
-// Every game folder the admin knows how to read/write. Each Aurion series
-// now lives in its own fully cloned folder (its own game.html/style.css/
-// aurion.js, per Chef's call to keep series from mixing) with its own
-// config/ subfolder — so the admin needs to know which folder it's
-// pointed at, not just one hardcoded path. Add one entry here whenever a
-// new series folder is created in the repo; nothing else about this file
-// needs to change to pick it up.
-const GAME_FOLDERS = [
-  { key: 'goals', label: 'Aurion — Goals series', configDir: 'games/aurion/config' },
-  { key: 'core', label: 'Aurion — Core Values series', configDir: 'games/aurion/core/config' }
-];
-let currentConfigDir = GAME_FOLDERS[0].configDir;
+//
+// Aurion's own editor form. Everything shared (reading the repo, the PAT bar,
+// series and theme lists, working copies, Export, the hints and the look) lives
+// in admin/admin-core.js, which index.html loads first.
+// This file keeps only what belongs to Aurion: its scene form, its blank scene,
+// its fixed pages (landing, consent, Send-off, final) and its default credits.
 
 const MOTION_OPTIONS = [
   { value: '', label: 'Choose a motion' },
@@ -28,26 +16,6 @@ const MOTION_OPTIONS = [
   { value: 'float-drift', label: 'Float and drift' },
   { value: 'bounce-hop', label: 'Bounce and hop' },
   { value: 'pulse-glow', label: 'Pulse and glow (stationary)' }
-];
-
-const HEADER_FONTS = [
-  { value: 'Luckiest Guy', label: 'Luckiest Guy (Aurion default)' },
-  { value: 'Bangers', label: 'Bangers' },
-  { value: 'Fredoka', label: 'Fredoka' },
-  { value: 'Montserrat', label: 'Montserrat (Maverick)' }
-];
-
-const BODY_FONTS = [
-  { value: 'Poppins', label: 'Poppins (Aurion default)' },
-  { value: 'Nunito', label: 'Nunito' },
-  { value: 'Quicksand', label: 'Quicksand' },
-  { value: 'Montserrat', label: 'Montserrat (Maverick)' }
-];
-
-const BUTTON_TEXT_COLORS = [
-  { value: '#ffffff', label: 'White' },
-  { value: '#000000', label: 'Black' },
-  { value: '#1a0f2e', label: 'Dark Purple' }
 ];
 
 // Default credits for every NEW theme made with "New theme". Existing
@@ -74,67 +42,6 @@ const DEFAULT_CREDITS = [
   'Producer & Creator',
   'Anica'
 ].join('\n');
-
-const POSITION_OPTIONS = [
-  { value: 'center', label: 'Center' },
-  { value: 'top', label: 'Top' },
-  { value: 'bottom', label: 'Bottom' }
-];
-
-let state = null;
-let currentSha = null;
-let currentTheme = DEFAULT_THEME;
-let activeSceneIndex = 0;
-
-const connectPanel = document.getElementById('connect-panel');
-const editorPanel = document.getElementById('editor-panel');
-const patInput = document.getElementById('pat-input');
-const connectBtn = document.getElementById('connect-btn');
-const connectStatus = document.getElementById('connect-status');
-const editorStatus = document.getElementById('editor-status');
-const reloadBtn = document.getElementById('reload-btn');
-const disconnectBtn = document.getElementById('disconnect-btn');
-const saveBtn = document.getElementById('save-btn');
-const saveAsBtn = document.getElementById('save-as-btn');
-const exportBtn = document.getElementById('export-btn');
-const saveStatus = document.getElementById('save-status');
-const globalRoot = document.getElementById('global-root');
-const sceneTabs = document.getElementById('scene-tabs');
-const activeLeft = document.getElementById('active-scene-left');
-const activeRight = document.getElementById('active-scene-right');
-const resultsRoot = document.getElementById('results-root');
-const folderSelect = document.getElementById('folder-select');
-const themeSelect = document.getElementById('theme-select');
-const newThemeBtn = document.getElementById('new-theme-btn');
-
-function b64DecodeUnicode(str) {
-  return decodeURIComponent(
-    atob(str.replace(/\n/g, '')).split('').map(c =>
-      '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-    ).join('')
-  );
-}
-
-function b64EncodeUnicode(str) {
-  return btoa(
-    encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,
-      (match, p1) => String.fromCharCode('0x' + p1))
-  );
-}
-
-function apiHeaders() {
-  const pat = localStorage.getItem(PAT_STORAGE_KEY);
-  return {
-    'Authorization': `Bearer ${pat}`,
-    'Accept': 'application/vnd.github+json'
-  };
-}
-
-function slugify(name) {
-  return name.trim().toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 function blankScene(id) {
   return {
@@ -220,366 +127,6 @@ function renderMechanicFields(decision) {
   return wrap;
 }
 
-// ---- GitHub API ----
-
-async function listThemes() {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${currentConfigDir}`;
-  const res = await fetch(url, { headers: apiHeaders(), cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`GitHub error ${res.status}: could not list themes`);
-  }
-  const data = await res.json();
-  return data
-    .filter(item => item.type === 'file' && item.name.endsWith('.json'))
-    .map(item => item.name.replace(/\.json$/, ''));
-}
-
-async function fetchThemeConfig(themeName) {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${currentConfigDir}/${themeName}.json`;
-  const res = await fetch(url, { headers: apiHeaders(), cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`GitHub error ${res.status}: could not read "${themeName}"`);
-  }
-  const data = await res.json();
-  currentSha = data.sha;
-  return JSON.parse(b64DecodeUnicode(data.content));
-}
-
-async function writeThemeConfig(themeName, isNewFile) {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${currentConfigDir}/${themeName}.json`;
-  const body = {
-    message: isNewFile
-      ? `Create new theme "${themeName}" via admin panel`
-      : `Update theme "${themeName}" via admin panel`,
-    content: b64EncodeUnicode(JSON.stringify(state, null, 2)),
-    branch: 'main'
-  };
-  if (!isNewFile) {
-    body.sha = currentSha;
-  }
-  const res = await fetch(url, {
-    method: 'PUT',
-    headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub error ${res.status}: ${errText}`);
-  }
-  const data = await res.json();
-  currentSha = data.content.sha;
-}
-
-// ---- small field builders ----
-
-function fieldWrap(labelText, inputEl) {
-  const wrap = document.createElement('div');
-  const label = document.createElement('label');
-  label.className = 'admin-label';
-  label.textContent = labelText;
-  wrap.appendChild(label);
-  wrap.appendChild(inputEl);
-  return wrap;
-}
-
-function textField(labelText, value, onChange) {
-  const input = document.createElement('input');
-  input.className = 'admin-input';
-  input.type = 'text';
-  input.value = value || '';
-  input.addEventListener('input', () => onChange(input.value));
-  return fieldWrap(labelText, input);
-}
-
-function numberField(labelText, value, onChange) {
-  const input = document.createElement('input');
-  input.className = 'admin-input';
-  input.type = 'number';
-  input.value = value ?? 0;
-  input.addEventListener('input', () => onChange(Number(input.value)));
-  return fieldWrap(labelText, input);
-}
-
-function textareaField(labelText, value, onChange, large) {
-  const textarea = document.createElement('textarea');
-  textarea.className = large ? 'admin-textarea admin-textarea-large' : 'admin-textarea';
-  textarea.value = value || '';
-  textarea.addEventListener('input', () => onChange(textarea.value));
-  return fieldWrap(labelText, textarea);
-}
-
-function selectField(labelText, value, options, onChange) {
-  const select = document.createElement('select');
-  select.className = 'admin-select';
-  options.forEach(opt => {
-    const optionEl = document.createElement('option');
-    optionEl.value = opt.value;
-    optionEl.textContent = opt.label;
-    if (opt.value === value) optionEl.selected = true;
-    select.appendChild(optionEl);
-  });
-  select.addEventListener('change', () => onChange(select.value));
-  return fieldWrap(labelText, select);
-}
-
-function sliderField(labelText, value, min, max, onChange) {
-  const wrap = document.createElement('div');
-  const label = document.createElement('label');
-  label.className = 'admin-label';
-  label.textContent = labelText;
-  wrap.appendChild(label);
-
-  const row = document.createElement('div');
-  row.className = 'admin-slider-row';
-
-  const input = document.createElement('input');
-  input.type = 'range';
-  input.min = min;
-  input.max = max;
-  input.value = value ?? min;
-
-  const valueLabel = document.createElement('span');
-  valueLabel.className = 'admin-slider-value';
-  valueLabel.textContent = input.value;
-
-  input.addEventListener('input', () => {
-    valueLabel.textContent = input.value;
-    onChange(Number(input.value));
-  });
-
-  row.append(input, valueLabel);
-  wrap.appendChild(row);
-  return wrap;
-}
-
-function colorField(labelText, value, onChange) {
-  const input = document.createElement('input');
-  input.type = 'color';
-  input.className = 'admin-input';
-  input.style.height = '38px';
-  input.style.padding = '4px';
-  input.value = value || '#f0b429';
-  input.addEventListener('input', () => onChange(input.value));
-  return fieldWrap(labelText, input);
-}
-
-function checkboxField(labelText, checked, onChange) {
-  const wrap = document.createElement('label');
-  wrap.className = 'admin-checkbox-row';
-  const input = document.createElement('input');
-  input.type = 'checkbox';
-  input.checked = !!checked;
-  input.addEventListener('change', () => onChange(input.checked));
-  const span = document.createElement('span');
-  span.textContent = labelText;
-  wrap.append(input, span);
-  return wrap;
-}
-
-function sectionTitle(text) {
-  const el = document.createElement('div');
-  el.className = 'admin-section-title';
-  el.textContent = text;
-  return el;
-}
-
-function makeDrawer(titleText) {
-  const drawer = document.createElement('div');
-  drawer.className = 'admin-drawer';
-
-  const header = document.createElement('div');
-  header.className = 'admin-drawer-header';
-  const title = document.createElement('span');
-  title.textContent = titleText;
-  const closeBtn = document.createElement('button');
-  closeBtn.type = 'button';
-  closeBtn.className = 'admin-drawer-close';
-  closeBtn.textContent = '\u00d7';
-  closeBtn.setAttribute('aria-label', 'Close');
-  closeBtn.addEventListener('click', () => drawer.classList.remove('open'));
-  header.append(title, closeBtn);
-  drawer.appendChild(header);
-
-  // Mounted on body directly — anything with backdrop-filter (like
-  // .admin-card) creates a new positioning boundary that breaks
-  // position:fixed for anything nested inside it.
-  document.body.appendChild(drawer);
-  return drawer;
-}
-
-function styledTextGroup(prefix, obj, fontOptions, defaults, sectionLabel, useTextarea) {
-  const wrap = document.createElement('div');
-  wrap.className = 'admin-styled-group';
-
-  const label = document.createElement('span');
-  label.className = 'admin-small-label';
-  label.textContent = sectionLabel;
-  wrap.appendChild(label);
-
-  const row = document.createElement('div');
-  row.className = 'admin-item-row';
-
-  const contentEl = useTextarea ? document.createElement('textarea') : document.createElement('input');
-  if (!useTextarea) contentEl.type = 'text';
-  contentEl.className = useTextarea ? 'admin-textarea' : 'admin-input';
-  contentEl.style.flex = '1';
-  contentEl.value = obj[prefix + 'Text'] || '';
-  contentEl.addEventListener('input', () => { obj[prefix + 'Text'] = contentEl.value; });
-
-  const styleBtn = document.createElement('button');
-  styleBtn.type = 'button';
-  styleBtn.className = 'admin-btn admin-style-btn';
-  styleBtn.textContent = 'Style';
-
-  const drawer = makeDrawer(sectionLabel + ' style');
-  drawer.appendChild(selectField('Font', obj[prefix + 'Font'] || defaults.font, fontOptions, v => { obj[prefix + 'Font'] = v; }));
-  drawer.appendChild(colorField('Color', obj[prefix + 'Color'] || defaults.color, v => { obj[prefix + 'Color'] = v; }));
-  drawer.appendChild(sliderField('Size (px)', obj[prefix + 'Size'] ?? defaults.size, defaults.minSize, defaults.maxSize, v => { obj[prefix + 'Size'] = v; }));
-  drawer.appendChild(checkboxField('Bold', obj[prefix + 'Bold'] ?? defaults.bold, v => { obj[prefix + 'Bold'] = v; }));
-
-  styleBtn.addEventListener('click', () => drawer.classList.add('open'));
-
-  row.append(contentEl, styleBtn);
-  wrap.append(row);
-  return wrap;
-}
-
-function styledButtonGroup(obj, sectionLabel, onTouch) {
-  // onTouch attaches a not-yet-saved placeholder button to the scene on the first real edit.
-  const set = (k, v) => { if (onTouch) onTouch(); obj[k] = v; };
-  const wrap = document.createElement('div');
-  wrap.className = 'admin-styled-group';
-
-  const label = document.createElement('span');
-  label.className = 'admin-small-label';
-  label.textContent = sectionLabel;
-  wrap.appendChild(label);
-
-  wrap.appendChild(textField('Button image URL, optional (repo or Cloudflare)', obj.image, v => { set('image', v); }));
-
-  const row = document.createElement('div');
-  row.className = 'admin-item-row';
-
-  const textInput = document.createElement('input');
-  textInput.type = 'text';
-  textInput.className = 'admin-input';
-  textInput.style.flex = '1';
-  textInput.placeholder = 'Button text';
-  textInput.value = obj.text || '';
-  textInput.addEventListener('input', () => { set('text', textInput.value); });
-
-  const styleBtn = document.createElement('button');
-  styleBtn.type = 'button';
-  styleBtn.className = 'admin-btn admin-style-btn';
-  styleBtn.textContent = 'Style';
-
-  const drawer = makeDrawer(sectionLabel + ' style');
-  drawer.appendChild(selectField('Font', obj.font || 'Poppins', BODY_FONTS, v => { set('font', v); }));
-  drawer.appendChild(selectField('Text color', obj.color || '#ffffff', BUTTON_TEXT_COLORS, v => { set('color', v); }));
-  drawer.appendChild(sliderField('Size (px)', obj.size ?? 16, 12, 28, v => { set('size', v); }));
-  // Fine-tune only — most buttons never need this touched. The button
-  // graphic is a 3D pill (top highlight, flat face, bottom shadow rim),
-  // and the code already nudges every button's text down by default to
-  // sit on that flat face. Occasionally one label (especially a 2-line
-  // wrapped one) still needs its own small correction — positive moves
-  // the text down, negative moves it up. Read by aurion.js as
-  // btn.textNudge; leave at 0 unless a specific button looks off.
-  drawer.appendChild(sliderField('Text vertical nudge (px, fine-tune only)', obj.textNudge ?? 0, -15, 15, v => { set('textNudge', v); }));
-
-  styleBtn.addEventListener('click', () => drawer.classList.add('open'));
-
-  row.append(textInput, styleBtn);
-  wrap.append(row);
-  return wrap;
-}
-
-function drawerTextField(buttonLabel, drawerTitleText, value, onChange) {
-  const wrap = document.createElement('div');
-
-  const openBtn = document.createElement('button');
-  openBtn.type = 'button';
-  openBtn.className = 'admin-btn';
-  openBtn.textContent = buttonLabel;
-
-  const drawer = makeDrawer(drawerTitleText);
-  const textarea = document.createElement('textarea');
-  textarea.className = 'admin-textarea admin-textarea-large';
-  textarea.value = value || '';
-  textarea.addEventListener('input', () => onChange(textarea.value));
-  drawer.appendChild(textarea);
-
-  openBtn.addEventListener('click', () => drawer.classList.add('open'));
-
-  wrap.append(openBtn);
-  return wrap;
-}
-
-function overlayImageField(obj, ensure, labelText) {
-  const wrap = document.createElement('div');
-  const label = document.createElement('span');
-  label.className = 'admin-small-label';
-  label.textContent = labelText;
-  wrap.appendChild(label);
-  wrap.appendChild(textField('Image URL (repo or Cloudflare)', obj.url, v => { ensure().url = v; }));
-  wrap.appendChild(selectField('Position', obj.position || 'center', POSITION_OPTIONS, v => { ensure().position = v; }));
-  return wrap;
-}
-
-function renderButtonsList(decision) {
-  const wrap = document.createElement('div');
-  const label = document.createElement('span');
-  label.className = 'admin-small-label';
-  label.textContent = 'Buttons — always centered, whether there\u2019s one, two, or three';
-  wrap.appendChild(label);
-
-  // A scene with no buttons shows one empty row, but nothing is written into
-  // the scene until something is actually typed into it.
-  const hasButtons = !!(decision.buttons && decision.buttons.length);
-  const buttonList = hasButtons ? decision.buttons : [{}];
-  const attachButtons = () => {
-    if (!decision.buttons || !decision.buttons.length) decision.buttons = [buttonList[0]];
-    return decision.buttons;
-  };
-
-  buttonList.forEach((btn, i) => {
-    const card = document.createElement('div');
-    card.className = 'admin-item-card';
-
-    if (buttonList.length > 1) {
-      const header = document.createElement('div');
-      header.className = 'admin-row-header';
-      const heading = document.createElement('span');
-      heading.className = 'admin-small-label';
-      heading.textContent = `Button ${i + 1}`;
-      const removeBtn = document.createElement('button');
-      removeBtn.className = 'admin-btn admin-btn-remove';
-      removeBtn.textContent = 'Remove';
-      removeBtn.addEventListener('click', () => {
-        decision.buttons.splice(i, 1);
-        renderForm();
-      });
-      header.append(heading, removeBtn);
-      card.appendChild(header);
-    }
-
-    card.appendChild(styledButtonGroup(btn, `Button ${i + 1}`, hasButtons ? null : attachButtons));
-    wrap.appendChild(card);
-  });
-
-  if (buttonList.length < 3) {
-    const addBtn = document.createElement('button');
-    addBtn.className = 'admin-btn';
-    addBtn.textContent = 'Add another button';
-    addBtn.addEventListener('click', () => {
-      attachButtons().push({});
-      renderForm();
-    });
-    wrap.appendChild(addBtn);
-  }
-
-  return wrap;
-}
-
 // ---- main render ----
 
 function renderForm() {
@@ -638,7 +185,8 @@ function renderGlobal() {
 // scene — Chef does not type titles onto these tabs, the number is always
 // just its live position among the other numbered scenes, 1, 2, 3, 4, with
 // no gaps and nothing mixed out of order.
-const FIXED_PAGE_LABELS = new Set(['landing page', 'consent page', 'Send-off', 'final page']);
+const FIXED_PAGE_LABELS = new Set(['landing page', 'consent page', 'Send-off', 'send-off page', 'final page']);
+const isSendOff = d => d.adminLabel === 'Send-off' || d.adminLabel === 'send-off page';
 
 function isFixedPage(decision) {
   return FIXED_PAGE_LABELS.has(decision.adminLabel);
@@ -733,9 +281,19 @@ function renderSceneTabs() {
     // New scenes go directly in front of Send-off (so they continue the
     // numbered run), never after Send-off / final page. If this theme has
     // no Send-off page, falls back to the end of the list.
-    const sendOffIndex = state.decisions.findIndex(d => d.adminLabel === 'Send-off');
+    const sendOffIndex = state.decisions.findIndex(isSendOff);
     const insertAt = sendOffIndex === -1 ? state.decisions.length : sendOffIndex;
-    state.decisions.splice(insertAt, 0, blankScene(state.decisions.length + 1));
+    const scene = blankScene(state.decisions.length + 1);
+    // The game's default button (image, colours, font, size) is the one on its
+    // landing page. A new scene carries it, with the button text left empty.
+    const landing = state.decisions.find(d => d.adminLabel === 'landing page');
+    const landingBtn = landing && landing.buttons && landing.buttons[0];
+    if (landingBtn) {
+      const copy = JSON.parse(JSON.stringify(landingBtn));
+      copy.text = '';
+      scene.buttons = [copy];
+    }
+    state.decisions.splice(insertAt, 0, scene);
     activeSceneIndex = insertAt;
     renderForm();
   });
@@ -1002,207 +560,37 @@ function renderResults() {
   resultsRoot.appendChild(section);
 }
 
-// ---- theme list / switching ----
+// ---- Aurion's rules for "New theme" ----
 
-async function refreshThemeList(selectName) {
-  const themes = await listThemes();
-  themeSelect.innerHTML = '';
-  themes.forEach(name => {
-    const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
-    themeSelect.appendChild(opt);
-  });
-  if (selectName && themes.includes(selectName)) {
-    themeSelect.value = selectName;
-  }
-  return themes;
-}
-
-async function loadTheme(themeName) {
-  editorStatus.textContent = `Loading "${themeName}"...`;
-  try {
-    state = await fetchThemeConfig(themeName);
-    currentTheme = themeName;
-    activeSceneIndex = 0;
-    themeSelect.value = themeName;
-    editorStatus.textContent = `Editing "${themeName}"`;
-    renderForm();
-  } catch (err) {
-    editorStatus.textContent = err.message;
-  }
-}
-
-function populateFolderSelect() {
-  folderSelect.innerHTML = '';
-  GAME_FOLDERS.forEach(f => {
-    const opt = document.createElement('option');
-    opt.value = f.key;
-    opt.textContent = f.label;
-    folderSelect.appendChild(opt);
-  });
-  const current = GAME_FOLDERS.find(f => f.configDir === currentConfigDir) || GAME_FOLDERS[0];
-  folderSelect.value = current.key;
-}
-
-folderSelect.addEventListener('change', async () => {
-  const chosen = GAME_FOLDERS.find(f => f.key === folderSelect.value);
-  if (!chosen) return;
-  currentConfigDir = chosen.configDir;
-  editorStatus.textContent = `Switched to "${chosen.label}" — loading...`;
-  try {
-    const themes = await refreshThemeList();
-    const startTheme = themes.includes(DEFAULT_THEME) ? DEFAULT_THEME : themes[0];
-    if (startTheme) {
-      await loadTheme(startTheme);
-    } else {
-      editorStatus.textContent = `"${chosen.label}" has no themes yet — use "New theme" to start one.`;
-    }
-  } catch (err) {
-    editorStatus.textContent = err.message;
-  }
-});
-
-themeSelect.addEventListener('change', () => {
-  loadTheme(themeSelect.value);
-});
-
-newThemeBtn.addEventListener('click', () => {
-  const raw = window.prompt('Name for the new theme (letters, numbers, dashes only):');
-  if (!raw) return;
-  const slug = slugify(raw);
-  if (!slug) {
-    saveStatus.textContent = 'That name did not produce a usable file name, try again.';
-    return;
-  }
-  // A new game keeps the series' fixed pages (landing page, consent page,
-  // Send-off, final page) and starts with none of the numbered scenes: the new
-  // scenes are added between consent page and Send-off, so Send-off and the
-  // final page always move to the end of the run.
-  const startedFrom = currentTheme;
+// A new game keeps the series' fixed pages (landing page, consent page,
+// Send-off, final page) and starts with none of the numbered scenes: new
+// scenes are added between consent page and Send-off, so Send-off and the
+// final page always stay at the end of the run.
+function newAurionTheme(copy, startedFrom) {
   // goals.01 calls its "We're Done Here" page "send-off page"; every other
   // series calls it exactly "Send-off". Both are the same fixed page.
   const SEND_OFF_NAMES = ['Send-off', 'send-off page'];
-  const pickFixed = label => (state.decisions || []).find(d =>
+  const pickFixed = label => (copy.decisions || []).find(d =>
     label === 'Send-off' ? SEND_OFF_NAMES.includes(d.adminLabel) : d.adminLabel === label);
   const FOUR = ['landing page', 'consent page', 'Send-off', 'final page'];
   const missing = FOUR.filter(label => !pickFixed(label));
   if (missing.length) {
-    saveStatus.textContent = `"${startedFrom}" has no ${missing.join(' / ')} to start from. A new theme needs all four fixed pages (landing page, consent page, Send-off, final page). Open a series theme that has them (for example core-05), then use New theme.`;
-    return;
+    throw new Error(`"${startedFrom}" has no ${missing.join(' / ')} to start from. A new theme needs all four fixed pages (landing page, consent page, Send-off, final page). Open a series theme that has them (for example core-05), then use New theme.`);
   }
-  const fixedPages = FOUR.map(label => JSON.parse(JSON.stringify(pickFixed(label))));
+  const fixedPages = FOUR.map(label => cloneJson(pickFixed(label)));
   fixedPages.forEach((d, i) => { d.adminLabel = FOUR[i]; });
-  state = JSON.parse(JSON.stringify(state));
-  state.decisions = fixedPages;
-  state.credits = DEFAULT_CREDITS;
-  currentSha = null;
-  currentTheme = slug;
-  activeSceneIndex = 0;
-  themeSelect.value = '';
-  editorStatus.textContent = `New theme "${slug}" (not saved yet) \u2014 started from the fixed pages of "${startedFrom}": ${fixedPages.map(d => d.adminLabel).join(', ')}`;
-  renderForm();
-  saveStatus.textContent = 'This is a new theme. Use "Save as new theme" to write it to the repo.';
+  copy.decisions = fixedPages;
+  copy.credits = DEFAULT_CREDITS;
+  return { state: copy, note: `the fixed pages of "${startedFrom}": ${fixedPages.map(d => d.adminLabel).join(', ')}` };
+}
+
+AdminCore.start({
+  series: {
+    root: 'games/aurion',
+    rootLabel: 'Aurion \u2014 Goals series',
+    labelPrefix: 'Aurion',
+    labels: { core: 'Aurion \u2014 Core Values series' }
+  },
+  defaultTheme: 'aurion',
+  newTheme: newAurionTheme
 });
-
-// ---- connect / save wiring ----
-
-connectBtn.addEventListener('click', async () => {
-  const pat = patInput.value.trim();
-  if (!pat) {
-    connectStatus.textContent = 'Paste your token first.';
-    return;
-  }
-  localStorage.setItem(PAT_STORAGE_KEY, pat);
-  connectStatus.textContent = 'Connecting...';
-  try {
-    populateFolderSelect();
-    const themes = await refreshThemeList();
-    connectPanel.style.display = 'none';
-    editorPanel.style.display = 'block';
-    const startTheme = themes.includes(DEFAULT_THEME) ? DEFAULT_THEME : themes[0];
-    if (startTheme) {
-      await loadTheme(startTheme);
-    }
-  } catch (err) {
-    connectStatus.textContent = `Could not connect: ${err.message}`;
-    localStorage.removeItem(PAT_STORAGE_KEY);
-  }
-});
-
-reloadBtn.addEventListener('click', async () => {
-  await refreshThemeList(currentTheme);
-  await loadTheme(currentTheme);
-});
-
-disconnectBtn.addEventListener('click', () => {
-  localStorage.removeItem(PAT_STORAGE_KEY);
-  editorPanel.style.display = 'none';
-  connectPanel.style.display = 'block';
-  patInput.value = '';
-  connectStatus.textContent = '';
-});
-
-saveBtn.addEventListener('click', async () => {
-  saveStatus.textContent = 'Saving...';
-  try {
-    await writeThemeConfig(currentTheme, false);
-    saveStatus.textContent = `Saved "${currentTheme}". Refresh the game page (?configName=${currentTheme}) to see the changes.`;
-  } catch (err) {
-    saveStatus.textContent = `Save failed: ${err.message}`;
-  }
-});
-
-saveAsBtn.addEventListener('click', async () => {
-  const raw = window.prompt('Save as new theme, name:', currentTheme);
-  if (!raw) return;
-  const slug = slugify(raw);
-  if (!slug) {
-    saveStatus.textContent = 'That name did not produce a usable file name, try again.';
-    return;
-  }
-  saveStatus.textContent = `Creating "${slug}"...`;
-  try {
-    await writeThemeConfig(slug, true);
-    currentTheme = slug;
-    currentSha = null;
-    await refreshThemeList(slug);
-    saveStatus.textContent = `Created "${slug}". This game's URL will use ?configName=${slug}`;
-  } catch (err) {
-    saveStatus.textContent = `Save failed: ${err.message}`;
-  }
-});
-
-exportBtn.addEventListener('click', () => {
-  // The downloaded file always carries the name of the theme being edited, so it
-  // can be dropped straight into the config folder over the file it came from.
-  const baseName = currentTheme || (state.title ? slugify(state.title) : 'theme');
-  const filename = `${baseName}.json`;
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  saveStatus.textContent = `Downloaded ${filename}. Add it to ${currentConfigDir}/ in the repo.`;
-});
-
-// On load, if a token is already saved, skip straight to the theme list
-(async function init() {
-  const savedPat = localStorage.getItem(PAT_STORAGE_KEY);
-  if (savedPat) {
-    connectPanel.style.display = 'none';
-    editorPanel.style.display = 'block';
-    try {
-      populateFolderSelect();
-      const themes = await refreshThemeList();
-      const startTheme = themes.includes(DEFAULT_THEME) ? DEFAULT_THEME : themes[0];
-      if (startTheme) await loadTheme(startTheme);
-    } catch (err) {
-      editorStatus.textContent = err.message;
-    }
-  }
-})();

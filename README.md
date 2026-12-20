@@ -51,9 +51,10 @@ The front door (`index.html`) explains the loader and gives the owner a sign-in.
 | `login.html` and `auth-guard.js` | The owner sign-in page and the guard that protects the admin pages |
 | `admin-hub.html` | The page the owner sees after signing in, with a link to each series' admin editor |
 | `fonts.css` and `fonts/` | The self-hosted fonts the games and the sign-in page use |
-| `games/aurion/` | The Aurion series, each in its own folder, with the shared default artwork, the admin editor and the `_template` |
-| `games/maverick-surfboard/` | The Maverick Surfboard challenge, with its own admin editor |
-| `games/setting-the-stage/` | A neutral master copy of the admin editor, used to start an editor for a new character |
+| `admin/` | The one shared admin app: `admin-core.js` (what every editor does) and `admin-core.css` (the one look) |
+| `games/aurion/` | The Aurion series, each in its own folder, with the shared default artwork, its editor form and the `_template` |
+| `games/maverick-surfboard/` | The Maverick Surfboard challenge, with its own editor form |
+| `games/setting-the-stage/` | The page to copy for a new game's editor; it runs on the shared admin app, so a new game gets every function of the Aurion editor |
 | `games/` (loose files) | The mini-games kept as starting points for new mechanics |
 | `loader.js` | The shared loader every game page uses |
 | `shared/` and `static/` | Logo, favicon, diamond image and general artwork |
@@ -64,13 +65,13 @@ The front door (`index.html`) explains the loader and gives the owner a sign-in.
 
 | Part | What it is |
 |---|---|
-| Front end | Plain HTML, CSS and JavaScript — no framework. The game and sign-in fonts (Luckiest Guy, Poppins, Patrick Hand, Open Sans) are served from this repository; the admin editors still load Orbitron and Inter from Google Fonts |
+| Front end | Plain HTML, CSS and JavaScript — no framework. The game and sign-in fonts (Luckiest Guy, Poppins, Patrick Hand, Open Sans) are served from this repository |
 | Game content | One JSON config file per game, loaded by `loader.js` |
 | Media | Images, audio and video served from the Cloudflare R2 bucket at `games.3c-public-library.org` |
 | Hosting | GitHub Pages, at `anica-blip.github.io/3c-game-loader` |
 | Database | None for the games. Supabase (project Aurion 3C Mascot) is used for the owner sign-in only |
 | Workers | None |
-| Admin access | GitHub sign-in through Supabase, owner only; the editors then ask for a GitHub personal access token |
+| Admin access | GitHub sign-in through Supabase, owner only. The editors then read the public repository with no token; a PAT bar opens only if GitHub's read limit is reached |
 
 Details of every connection are in [SETUP.md](SETUP.md).
 
@@ -80,9 +81,9 @@ Details of every connection are in [SETUP.md](SETUP.md).
 
 - Players do not sign in. The games keep no accounts, scores or player data.
 - The admin hub and the admin editors sit behind an owner-only sign-in: GitHub through Supabase, then a check that the account is the owner's. Any other account is signed out.
-- The sign-in hides the admin pages; it does not make the repository private. The game config files are public, and only the owner's GitHub token can change them.
-- The editors need a GitHub personal access token to open. The token is pasted once, kept only in the owner's browser, and used to read and update the game's config files in this repository.
-- An editor can export a game's config as a JSON file, to be copied into the repository by hand. The direct Save button is not working yet (see the open points in [SETUP.md](SETUP.md)).
+- The sign-in hides the admin pages; it does not make the repository private. The game config files are public. The editors cannot write to the repository.
+- The editors read the game config files straight from the public repository, so no token is needed. Only if GitHub's read limit is reached does a bar open asking for a GitHub personal access token (PAT). It is kept only in the owner's browser, and the Forget token button removes it.
+- In every editor, Save keeps a working copy of a theme in the owner's browser, and Export JSON downloads the file, to be copied into the repository by hand. Saving straight to the repository is switched off for now (see the open points in [SETUP.md](SETUP.md)).
 - No tokens or keys are stored in this repository. Only the public Supabase address and public key appear in the sign-in files.
 
 ---

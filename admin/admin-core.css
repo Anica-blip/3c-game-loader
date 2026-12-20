@@ -1,7 +1,42 @@
-/* Repo path: games/aurion/admin/admin.css */
+/* Repo path: admin/admin-core.css
+   The one look for every game editor (Aurion, Maverick, and any new game made
+   from games/setting-the-stage/). Taken from the landing page: deep background,
+   teal and gold, Open Sans (fonts.css, self-hosted). */
+
+:root {
+  --deep: #0a0416;
+  --accent: #7b3fe4;
+  --teal: #00d4c8;
+  --gold: #c9a84c;
+  --white: #f0eaf8;
+  /* names the rules below already use */
+  --brand-neon-gold: var(--gold);
+  --text-primary: var(--white);
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --radius-lg: 12px;
+  --transition-normal: border-color 0.3s ease, background 0.3s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+input[type="range"], input[type="checkbox"] { accent-color: var(--teal); }
 
 body {
-  background-color: #363d46;
+  margin: 0;
+  background: var(--deep);
+  color: var(--white);
+  font-family: 'Open Sans', sans-serif;
+  line-height: 1.5;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
 }
 
 .admin-wrap {
@@ -11,16 +46,19 @@ body {
 }
 
 .admin-title {
-  font-family: 'Orbitron', monospace;
-  font-size: clamp(1.3rem, 3vw, 1.7rem);
-  color: var(--brand-neon-gold);
+  font-weight: 800;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: 0.04em;
   text-align: center;
-  margin-bottom: var(--spacing-lg);
+  margin: 0 0 var(--spacing-lg);
+  background: linear-gradient(90deg, var(--teal), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .admin-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   padding: var(--spacing-lg);
@@ -36,8 +74,9 @@ body {
 
 .admin-label {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   color: var(--brand-neon-gold);
   margin-bottom: 4px;
 }
@@ -46,15 +85,27 @@ body {
 .admin-textarea,
 .admin-select {
   width: 100%;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--glass-border);
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.9rem;
   padding: 10px 12px;
   margin-bottom: var(--spacing-sm);
   box-sizing: border-box;
+}
+
+.admin-input:focus,
+.admin-textarea:focus,
+.admin-select:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.admin-select option {
+  background: #1a0f2e;
+  color: var(--white);
 }
 
 .admin-textarea {
@@ -67,26 +118,34 @@ body {
 }
 
 .admin-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid rgba(0, 212, 200, 0.55);
+  border-radius: 2px;
+  color: var(--white);
   font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 9px 18px;
   cursor: pointer;
   transition: var(--transition-normal);
 }
 
-.admin-btn:hover {
-  border-color: var(--brand-neon-gold);
+.admin-btn:hover,
+.admin-btn:focus-visible {
+  border-color: var(--teal);
+}
+
+.admin-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
 .admin-btn-primary {
-  background: var(--brand-neon-gold);
-  color: #14141a;
-  border-color: var(--brand-neon-gold);
+  background: var(--teal);
+  color: var(--deep);
+  border-color: var(--teal);
 }
 
 .admin-save {
@@ -151,19 +210,20 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--glass-border);
-  border-radius: 999px;
+  border-radius: 2px;
   padding: 6px 14px;
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-family: inherit;
+  font-size: 0.82rem;
   cursor: pointer;
 }
 
 .admin-tab-active {
-  background: var(--brand-neon-gold);
-  color: #14141a;
-  border-color: var(--brand-neon-gold);
+  background: var(--teal);
+  color: var(--deep);
+  border-color: var(--teal);
   font-weight: 700;
 }
 
@@ -194,7 +254,8 @@ body {
 }
 
 .admin-section-title {
-  font-family: 'Orbitron', monospace;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   font-size: 1rem;
   color: var(--brand-neon-gold);
   margin-bottom: var(--spacing-sm);
@@ -294,7 +355,7 @@ body {
   width: 300px;
   max-width: 85vw;
   height: 100%;
-  background: #1a0f2e;
+  background: #14092a;
   border-left: 1px solid var(--glass-border);
   padding: var(--spacing-lg);
   box-sizing: border-box;
@@ -339,12 +400,103 @@ body {
 /* Setting the Scene gets a bold header bar instead of plain text, the
    opposite visual weight from the stage zone above */
 .admin-scene-header-bar {
-  background: var(--brand-neon-gold);
-  color: #14141a;
-  font-family: 'Orbitron', monospace;
+  background: var(--teal);
+  color: var(--deep);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   margin-bottom: var(--spacing-md);
+}
+
+/* Under each image box: says whether the address is a Cloudflare / web
+   address, a repo path, or a file in this series' assets folder */
+.admin-hint {
+  font-size: 0.72rem;
+  color: var(--teal);
+  opacity: 0.9;
+  margin: -4px 0 var(--spacing-sm);
+  min-height: 1em;
+}
+
+.admin-help-small {
+  font-size: 0.78rem;
+  margin: 8px 0 0;
+}
+
+/* Top row: Forget token (only while a token is saved) and Sign out */
+.admin-top {
+  gap: 8px;
+}
+.admin-top .admin-btn[hidden] {
+  display: none;
+}
+
+/* The PAT bar. Opens only when GitHub asks for a token: a small pill of
+   frosted glass in the middle of the screen with just "PAT" and a short field.
+   The field stays short however long the token is; it scrolls inside. */
+.pat-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(5, 2, 12, 0.45);
+}
+
+.pat-msg {
+  min-height: 1.4em;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--white);
+}
+.pat-msg.ok { color: var(--teal); }
+.pat-msg.bad { color: #ff8a8a; }
+
+.pat-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 12px 22px;
+  background: rgba(240, 234, 248, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(0, 212, 200, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 0 40px rgba(123, 63, 228, 0.3);
+}
+
+.pat-label {
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  color: var(--teal);
+}
+
+.pat-field {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dotted rgba(240, 234, 248, 0.7);
+  border-radius: 0;
+  color: var(--white);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  padding: 4px 2px;
+  outline: none;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.pat-field:focus {
+  border-bottom-color: var(--teal);
 }

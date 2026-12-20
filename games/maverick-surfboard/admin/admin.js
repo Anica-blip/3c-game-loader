@@ -1,10 +1,9 @@
 // Repo path: games/maverick-surfboard/admin/admin.js
-
-const REPO_OWNER = 'Anica-blip';
-const REPO_NAME = '3c-game-loader';
-const CONFIG_DIR = 'games/maverick-surfboard/config';
-const PAT_STORAGE_KEY = 'maverickAdminPAT';
-const DEFAULT_THEME = 'maverick-surfboard';
+//
+// Maverick's own editor form. Everything shared (reading the repo, the PAT bar,
+// theme lists, working copies, Export, the hints and the look) lives in
+// admin/admin-core.js, which index.html loads first. This file keeps only what
+// belongs to Maverick: its scene form and its blank scene.
 
 const MOTION_OPTIONS = [
   { value: 'glide-bob', label: 'Glide and bob' },
@@ -12,60 +11,6 @@ const MOTION_OPTIONS = [
   { value: 'wave-jump', label: 'Wave jump' },
   { value: 'wipeout-spin', label: 'Wipeout spin' }
 ];
-
-let state = null;
-let currentSha = null;
-let currentTheme = DEFAULT_THEME;
-let activeSceneIndex = 0;
-
-const connectPanel = document.getElementById('connect-panel');
-const editorPanel = document.getElementById('editor-panel');
-const patInput = document.getElementById('pat-input');
-const connectBtn = document.getElementById('connect-btn');
-const connectStatus = document.getElementById('connect-status');
-const editorStatus = document.getElementById('editor-status');
-const reloadBtn = document.getElementById('reload-btn');
-const disconnectBtn = document.getElementById('disconnect-btn');
-const saveBtn = document.getElementById('save-btn');
-const saveAsBtn = document.getElementById('save-as-btn');
-const exportBtn = document.getElementById('export-btn');
-const saveStatus = document.getElementById('save-status');
-const globalRoot = document.getElementById('global-root');
-const sceneTabs = document.getElementById('scene-tabs');
-const activeLeft = document.getElementById('active-scene-left');
-const activeRight = document.getElementById('active-scene-right');
-const resultsRoot = document.getElementById('results-root');
-const themeSelect = document.getElementById('theme-select');
-const newThemeBtn = document.getElementById('new-theme-btn');
-
-function b64DecodeUnicode(str) {
-  return decodeURIComponent(
-    atob(str.replace(/\n/g, '')).split('').map(c =>
-      '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
-    ).join('')
-  );
-}
-
-function b64EncodeUnicode(str) {
-  return btoa(
-    encodeURIComponent(str).replace(/%([0-9A-F]{2})/g,
-      (match, p1) => String.fromCharCode('0x' + p1))
-  );
-}
-
-function apiHeaders() {
-  const pat = localStorage.getItem(PAT_STORAGE_KEY);
-  return {
-    'Authorization': `Bearer ${pat}`,
-    'Accept': 'application/vnd.github+json'
-  };
-}
-
-function slugify(name) {
-  return name.trim().toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
 
 function blankScene(id) {
   return {
@@ -83,148 +28,6 @@ function blankScene(id) {
     ]
   };
 }
-
-// ---- GitHub API ----
-
-async function listThemes() {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CONFIG_DIR}`;
-  const res = await fetch(url, { headers: apiHeaders(), cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`GitHub error ${res.status}: could not list themes`);
-  }
-  const data = await res.json();
-  return data
-    .filter(item => item.type === 'file' && item.name.endsWith('.json'))
-    .map(item => item.name.replace(/\.json$/, ''));
-}
-
-async function fetchThemeConfig(themeName) {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CONFIG_DIR}/${themeName}.json`;
-  const res = await fetch(url, { headers: apiHeaders(), cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`GitHub error ${res.status}: could not read "${themeName}"`);
-  }
-  const data = await res.json();
-  currentSha = data.sha;
-  return JSON.parse(b64DecodeUnicode(data.content));
-}
-
-async function writeThemeConfig(themeName, isNewFile) {
-  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${CONFIG_DIR}/${themeName}.json`;
-  const body = {
-    message: isNewFile
-      ? `Create new theme "${themeName}" via admin panel`
-      : `Update theme "${themeName}" via admin panel`,
-    content: b64EncodeUnicode(JSON.stringify(state, null, 2)),
-    branch: 'main'
-  };
-  if (!isNewFile) {
-    body.sha = currentSha;
-  }
-  const res = await fetch(url, {
-    method: 'PUT',
-    headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`GitHub error ${res.status}: ${errText}`);
-  }
-  const data = await res.json();
-  currentSha = data.content.sha;
-}
-
-// ---- small field builders ----
-
-function fieldWrap(labelText, inputEl) {
-  const wrap = document.createElement('div');
-  const label = document.createElement('label');
-  label.className = 'admin-label';
-  label.textContent = labelText;
-  wrap.appendChild(label);
-  wrap.appendChild(inputEl);
-  return wrap;
-}
-
-function textField(labelText, value, onChange) {
-  const input = document.createElement('input');
-  input.className = 'admin-input';
-  input.type = 'text';
-  input.value = value || '';
-  input.addEventListener('input', () => onChange(input.value));
-  return fieldWrap(labelText, input);
-}
-
-function numberField(labelText, value, onChange) {
-  const input = document.createElement('input');
-  input.className = 'admin-input';
-  input.type = 'number';
-  input.value = value ?? 0;
-  input.addEventListener('input', () => onChange(Number(input.value)));
-  return fieldWrap(labelText, input);
-}
-
-function textareaField(labelText, value, onChange, large, placeholder) {
-  const textarea = document.createElement('textarea');
-  textarea.className = large ? 'admin-textarea admin-textarea-large' : 'admin-textarea';
-  textarea.value = value || '';
-  if (placeholder) textarea.placeholder = placeholder;
-  textarea.addEventListener('input', () => onChange(textarea.value));
-  return fieldWrap(labelText, textarea);
-}
-
-function selectField(labelText, value, options, onChange) {
-  const select = document.createElement('select');
-  select.className = 'admin-select';
-  options.forEach(opt => {
-    const optionEl = document.createElement('option');
-    optionEl.value = opt.value;
-    optionEl.textContent = opt.label;
-    if (opt.value === value) optionEl.selected = true;
-    select.appendChild(optionEl);
-  });
-  select.addEventListener('change', () => onChange(select.value));
-  return fieldWrap(labelText, select);
-}
-
-function sliderField(labelText, value, min, max, onChange) {
-  const wrap = document.createElement('div');
-  const label = document.createElement('label');
-  label.className = 'admin-label';
-  label.textContent = labelText;
-  wrap.appendChild(label);
-
-  const row = document.createElement('div');
-  row.className = 'admin-slider-row';
-
-  const input = document.createElement('input');
-  input.type = 'range';
-  input.min = min;
-  input.max = max;
-  input.value = value ?? min;
-
-  const valueLabel = document.createElement('span');
-  valueLabel.className = 'admin-slider-value';
-  valueLabel.textContent = input.value;
-
-  input.addEventListener('input', () => {
-    valueLabel.textContent = input.value;
-    onChange(Number(input.value));
-  });
-
-  row.append(input, valueLabel);
-  wrap.appendChild(row);
-  return wrap;
-}
-
-function sectionTitle(text) {
-  const el = document.createElement('div');
-  el.className = 'admin-section-title';
-  el.textContent = text;
-  return el;
-}
-
-// ---- main render ----
 
 function renderForm() {
   renderGlobal();
@@ -258,13 +61,15 @@ function renderGlobal() {
   globalRoot.appendChild(textField(
     'Intro image (repo path, do not use a Cloudflare URL here)',
     state.introImage,
-    v => { state.introImage = v; }
+    v => { state.introImage = v; },
+    { assetHint: true }
   ));
 
   globalRoot.appendChild(textField(
     'Finale image (repo path, do not use a Cloudflare URL here)',
     state.finaleImage,
-    v => { state.finaleImage = v; }
+    v => { state.finaleImage = v; },
+    { assetHint: true }
   ));
 
   globalRoot.appendChild(textField(
@@ -328,7 +133,13 @@ function renderSceneTabs() {
   addTab.className = 'admin-tab admin-tab-add';
   addTab.textContent = '+ Add scene';
   addTab.addEventListener('click', () => {
-    state.decisions.push(blankScene(state.decisions.length + 1));
+    // A new scene carries the background and the duck image of the scene before it,
+    // with the situation and the choices left empty.
+    const scene = blankScene(state.decisions.length + 1);
+    const before = state.decisions[state.decisions.length - 1];
+    if (before && before.background) scene.background = cloneJson(before.background);
+    if (before && before.image) scene.image = cloneJson(before.image);
+    state.decisions.push(scene);
     activeSceneIndex = state.decisions.length - 1;
     renderForm();
   });
@@ -364,7 +175,7 @@ function renderActiveScene() {
     [{ value: 'image', label: 'Image' }, { value: 'video', label: 'Video' }],
     v => { decision.background.type = v; }
   ));
-  activeLeft.appendChild(textField('Cloudflare URL', decision.background.url, v => { decision.background.url = v; }));
+  activeLeft.appendChild(textField('Repo or Cloudflare URL', decision.background.url, v => { decision.background.url = v; }));
 
   if (!decision.image) decision.image = { label: '', url: '' };
   const imgLabel = document.createElement('span');
@@ -372,7 +183,7 @@ function renderActiveScene() {
   imgLabel.textContent = 'Duck image';
   activeLeft.appendChild(imgLabel);
   activeLeft.appendChild(textField('Name', decision.image.label, v => { decision.image.label = v; }));
-  activeLeft.appendChild(textField('Cloudflare URL', decision.image.url, v => { decision.image.url = v; }));
+  activeLeft.appendChild(textField('Repo or Cloudflare URL', decision.image.url, v => { decision.image.url = v; }));
 
   activeLeft.appendChild(selectField('Motion', decision.motion, MOTION_OPTIONS, v => { decision.motion = v; }));
   activeLeft.appendChild(sliderField('Speed, seconds to cross the screen (lower is faster)', decision.duration ?? 4, 2, 8, v => { decision.duration = v; }));
@@ -484,153 +295,14 @@ function renderResults() {
   resultsRoot.appendChild(section);
 }
 
-// ---- theme list / switching ----
-
-async function refreshThemeList(selectName) {
-  const themes = await listThemes();
-  themeSelect.innerHTML = '';
-  themes.forEach(name => {
-    const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
-    themeSelect.appendChild(opt);
-  });
-  if (selectName && themes.includes(selectName)) {
-    themeSelect.value = selectName;
-  }
-  return themes;
-}
-
-async function loadTheme(themeName) {
-  editorStatus.textContent = `Loading "${themeName}"...`;
-  try {
-    state = await fetchThemeConfig(themeName);
-    currentTheme = themeName;
-    activeSceneIndex = 0;
-    themeSelect.value = themeName;
-    editorStatus.textContent = `Editing "${themeName}"`;
-    renderForm();
-  } catch (err) {
-    editorStatus.textContent = err.message;
-  }
-}
-
-themeSelect.addEventListener('change', () => {
-  loadTheme(themeSelect.value);
+AdminCore.start({
+  series: {
+    root: 'games/maverick-surfboard',
+    rootLabel: 'Maverick Surfboard',
+    labelPrefix: 'Maverick'
+  },
+  defaultTheme: 'maverick-surfboard',
+  // Maverick's game page uses a plain file name exactly as written, so it is
+  // looked for next to the game page, not in an assets folder.
+  bareNameHint: (value, seriesDir) => `Repo file \u2014 looked for next to this game\u2019s page, in ${seriesDir}/${value}`
 });
-
-newThemeBtn.addEventListener('click', () => {
-  const raw = window.prompt('Name for the new theme (letters, numbers, dashes only):');
-  if (!raw) return;
-  const slug = slugify(raw);
-  if (!slug) {
-    saveStatus.textContent = 'That name did not produce a usable file name, try again.';
-    return;
-  }
-  state = JSON.parse(JSON.stringify(state));
-  currentSha = null;
-  currentTheme = slug;
-  activeSceneIndex = 0;
-  themeSelect.value = '';
-  editorStatus.textContent = `New theme "${slug}" (not saved yet)`;
-  renderForm();
-  saveStatus.textContent = 'This is a new theme. Use "Save as new theme" to write it to the repo.';
-});
-
-// ---- connect / save wiring ----
-
-connectBtn.addEventListener('click', async () => {
-  const pat = patInput.value.trim();
-  if (!pat) {
-    connectStatus.textContent = 'Paste your token first.';
-    return;
-  }
-  localStorage.setItem(PAT_STORAGE_KEY, pat);
-  connectStatus.textContent = 'Connecting...';
-  try {
-    const themes = await refreshThemeList();
-    connectPanel.style.display = 'none';
-    editorPanel.style.display = 'block';
-    const startTheme = themes.includes(DEFAULT_THEME) ? DEFAULT_THEME : themes[0];
-    if (startTheme) {
-      await loadTheme(startTheme);
-    }
-  } catch (err) {
-    connectStatus.textContent = `Could not connect: ${err.message}`;
-    localStorage.removeItem(PAT_STORAGE_KEY);
-  }
-});
-
-reloadBtn.addEventListener('click', async () => {
-  await refreshThemeList(currentTheme);
-  await loadTheme(currentTheme);
-});
-
-disconnectBtn.addEventListener('click', () => {
-  localStorage.removeItem(PAT_STORAGE_KEY);
-  editorPanel.style.display = 'none';
-  connectPanel.style.display = 'block';
-  patInput.value = '';
-  connectStatus.textContent = '';
-});
-
-saveBtn.addEventListener('click', async () => {
-  saveStatus.textContent = 'Saving...';
-  try {
-    await writeThemeConfig(currentTheme, false);
-    saveStatus.textContent = `Saved "${currentTheme}". Refresh the game page (?configName=${currentTheme}) to see the changes.`;
-  } catch (err) {
-    saveStatus.textContent = `Save failed: ${err.message}`;
-  }
-});
-
-saveAsBtn.addEventListener('click', async () => {
-  const raw = window.prompt('Save as new theme, name:', currentTheme);
-  if (!raw) return;
-  const slug = slugify(raw);
-  if (!slug) {
-    saveStatus.textContent = 'That name did not produce a usable file name, try again.';
-    return;
-  }
-  saveStatus.textContent = `Creating "${slug}"...`;
-  try {
-    await writeThemeConfig(slug, true);
-    currentTheme = slug;
-    currentSha = null;
-    await refreshThemeList(slug);
-    saveStatus.textContent = `Created "${slug}". This game's URL will use ?configName=${slug}`;
-  } catch (err) {
-    saveStatus.textContent = `Save failed: ${err.message}`;
-  }
-});
-
-exportBtn.addEventListener('click', () => {
-  const baseName = state.title ? slugify(state.title) : (currentTheme || 'theme');
-  const filename = `${baseName}.json`;
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  saveStatus.textContent = `Downloaded ${filename}. Rename it however you like, then add it to games/maverick-surfboard/config/ in the repo.`;
-});
-
-// On load, if a token is already saved, skip straight to the theme list
-(async function init() {
-  const savedPat = localStorage.getItem(PAT_STORAGE_KEY);
-  if (savedPat) {
-    connectPanel.style.display = 'none';
-    editorPanel.style.display = 'block';
-    try {
-      const themes = await refreshThemeList();
-      const startTheme = themes.includes(DEFAULT_THEME) ? DEFAULT_THEME : themes[0];
-      if (startTheme) await loadTheme(startTheme);
-    } catch (err) {
-      editorStatus.textContent = err.message;
-    }
-  }
-})();

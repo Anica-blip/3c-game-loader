@@ -1,338 +1,300 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  !-- Challenge Games Hub — links out to each standalone Challenge Game -->
-<section class="challenge-hub" aria-label="Challenge Games">
-  <h2 class="challenge-hub-title">Challenge Games</h2>
-  <div class="challenge-hub-list">
-    <a class="challenge-hub-card" href="games/maverick-surfboard/landing.html">
-      🏄 Maverick's Surf Challenge
-    </a>
-    <!-- Add a new card here for each new game, e.g.:
-    <a class="challenge-hub-card" href="games/snow-skiing/landing.html">
-      ⛷️ Snow Skiing Challenge
-    </a>
-    -->
-  </div>
-</section>
-
-  <!-- Basic Meta Tags -->
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  
-  <!-- Page Information -->
-  <title>3C Game Loader - Interactive Learning Games</title>
-  <meta name="description" content="3C Thread to Success - Interactive learning games designed to educate and engage. Play card flip, memory match, and daily reveal games." />
-  <meta name="keywords" content="3C, Thread to Success, educational games, card games, memory games, interactive learning" />
-  <meta name="author" content="3C Thread to Success" />
-  
-  <!-- Open Graph Meta Tags (Social Media) -->
-  <meta property="og:title" content="3C Game Loader - Interactive Learning Games" />
-  <meta property="og:description" content="Educational games from 3C Thread to Success - We Rise as One, Because Unity is Strength" />
+  <!-- Repo path: index.html (3c-game-loader, root)
+       The front door of the loader: for Chef, and for anyone who clones the
+       repo to run their own games. It is not a games directory: every game
+       is shared as a direct link and has its own landing and consent page.
+       Look and feel taken from the 3c-content-library landing page. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3C Game Loader — Interactive Challenge Games</title>
+  <meta name="description" content="3C Game Loader: a free, open source loader for interactive challenge games, built from a JSON config file and its artwork." />
+  <meta property="og:title" content="3C Game Loader — Interactive Challenge Games" />
+  <meta property="og:description" content="A free, open source loader for interactive challenge games, built from a JSON config file and its artwork." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="3C Thread to Success" />
-  <meta property="og:locale" content="en_US" />
-  
-  <!-- Twitter Card Meta Tags -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="3C Game Loader - Interactive Learning Games" />
-  <meta name="twitter:description" content="Educational games from 3C Thread to Success" />
-  
-  <!-- Favicon and App Icons -->
-  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-  
-  <!-- Theme Colors -->
-  <meta name="theme-color" content="#4A148C" />
-  <meta name="msapplication-TileColor" content="#4A148C" />
-  <meta name="msapplication-navbutton-color" content="#4A148C" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  
-  <!-- Web App Configuration -->
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="3C Games" />
-  <meta name="application-name" content="3C Games" />
-  
-  <!-- Performance and Caching -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  
-  <!-- Preload Critical Resources -->
-  <link rel="preload" href="style.css" as="style" />
-  <link rel="preload" href="loader.js" as="script" />
-  
-  <!-- DNS Prefetch for External Resources -->
-  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-  <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-  
-  <!-- Font Loading (Optional - Google Fonts) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
-  
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "3C Game Loader",
-    "description": "Interactive educational games from 3C Thread to Success",
-    "url": "https://your-domain.com",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires JavaScript. Requires HTML5.",
-    "author": {
-      "@type": "Organization",
-      "name": "3C Thread to Success"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+  <meta property="og:site_name" content="3C Thread To Success" />
+  <meta property="og:url" content="https://anica-blip.github.io/3c-game-loader/" />
+  <meta property="og:image" content="https://anica-blip.github.io/3c-game-loader/shared/3C%20Thread%20To%20Success%20logo.png" />
+  <link rel="icon" type="image/png" href="shared/favicon.png" />
+  <link href="fonts.css" rel="stylesheet" />
+  <style>
+    :root {
+      --deep:    #0a0416;
+      --purple:  #2d0d6b;
+      --mid:     #4a1fa8;
+      --accent:  #7b3fe4;
+      --teal:    #00d4c8;
+      --gold:    #c9a84c;
+      --white:   #f0eaf8;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--deep);
+      overflow-x: hidden;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── Starfield (drawn once, does not move) ── */
+    canvas#stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Page ── */
+    .page {
+      position: relative;
+      z-index: 2;
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 32px;
+    }
+
+    .eyebrow {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+      overflow: hidden;
+      background: #1a0b2e;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.45);
+    }
+
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .headline {
+      font-weight: 800;
+      font-size: clamp(34px, 6vw, 68px);
+      color: var(--white);
+      text-align: center;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .headline span {
+      background: linear-gradient(90deg, var(--teal), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-weight: 700;
+      font-size: clamp(13px, 2vw, 17px);
+      color: #e0bf62;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .rule {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      margin: 0 auto 30px;
+    }
+
+    .copy {
+      font-weight: 400;
+      font-size: clamp(16px, 2.4vw, 19px);
+      color: rgba(240,234,248,0.92);
+      text-align: center;
+      line-height: 1.8;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .copy strong { color: #ffffff; font-weight: 700; }
+    .copy em { color: var(--teal); font-style: normal; }
+
+    .whisper {
+      font-weight: 600;
+      font-size: clamp(13px, 1.8vw, 15px);
+      color: rgba(240,234,248,0.8);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      text-align: center;
+      max-width: 520px;
+      margin-bottom: 34px;
+    }
+
+    /* ── Buttons ── */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 40px;
+      border-radius: 2px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .btn:hover, .btn:focus-visible { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: #0a0416;
+      background: linear-gradient(135deg, #a678ff 0%, #dcbcff 100%);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      background: transparent;
+      border: 1px solid rgba(0,212,200,0.55);
+    }
+
+    .btn-secondary:hover, .btn-secondary:focus-visible { border-color: var(--teal); }
+
+    /* ── Footer ── */
+    .bottom-rule {
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      padding: 8px 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .watermark {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(224,191,98,0.9);
+      text-align: center;
+    }
+
+    .legal-links {
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: rgba(240,234,248,0.8);
+      text-align: center;
+    }
+
+    .legal-links a { color: var(--teal); text-decoration: underline; padding: 4px 6px; }
+
+    @media (max-width: 600px) {
+      .page { padding: 40px 20px 24px; }
+      .btn { padding: 16px 30px; }
+      .bottom-rule { padding: 8px 16px 28px; gap: 6px; }
+      .legal-copy { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<main class="page">
+
+  <p class="eyebrow">3C Thread To Success™</p>
+
+  <div class="logo-wrap">
+    <img src="shared/3C%20Thread%20To%20Success%20logo.png" alt="3C Thread To Success logo" />
+  </div>
+
+  <h1 class="headline">3C <span>Game Loader</span></h1>
+
+  <p class="tagline">Interactive challenge games</p>
+
+  <div class="rule"></div>
+
+  <p class="copy">
+    A loader for interactive learning challenges.<br>
+    A game is <strong>a config file plus its artwork</strong>: the loader reads the
+    file named in the address and <em>builds the game from it</em>, so a new game
+    needs no new code unless it needs a genuinely new mechanic.
+  </p>
+
+  <p class="whisper">
+    The code is open source under the MIT licence. The 3C Thread To Success™ brand,
+    characters and artwork are not part of that licence.
+  </p>
+
+  <div class="cta-row">
+    <a href="login.html" class="btn btn-primary">Owner sign-in</a>
+    <a href="https://github.com/Anica-blip/3c-game-loader" class="btn btn-secondary">View the code</a>
+  </div>
+
+</main>
+
+<footer class="bottom-rule">
+  <p class="watermark">
+    Designed and Built with ❤️ by Claude (Anthropic) × Chef Anica &nbsp;·&nbsp; 3C Thread To Success™ Cooking Lab 🧪👨‍🍳
+  </p>
+  <p class="legal-links">
+    <span class="legal-copy">&copy; <span id="legalYear"></span> 3C Thread To Success™ &nbsp;&middot;&nbsp;</span>
+    <a href="https://github.com/Anica-blip/3c-game-loader/blob/main/LEGAL_DISCLAIMER.md">Legal Disclaimer</a>
+    &nbsp;&middot;&nbsp; <a href="https://github.com/Anica-blip/3c-game-loader/blob/main/LICENSE">MIT Licence</a>
+  </p>
+</footer>
+
+<script>
+  document.getElementById('legalYear').textContent = new Date().getFullYear();
+
+  // ── Starfield: drawn once, does not move ──
+  const canvas = document.getElementById('stars');
+  const ctx    = canvas.getContext('2d');
+  let W, H;
+
+  function draw() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    ctx.clearRect(0, 0, W, H);
+    const count = Math.round((W * H) / 9000);
+    for (let i = 0; i < count; i++) {
+      ctx.beginPath();
+      ctx.arc(Math.random() * W, Math.random() * H, Math.random() * 1.2 + 0.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(240,234,248,' + (Math.random() * 0.6 + 0.1).toFixed(2) + ')';
+      ctx.fill();
     }
   }
-  </script>
-</head>
 
-<body>
-  <!-- Skip Link for Accessibility -->
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  
-  <!-- Header -->
-  <header role="banner">
-    <div class="header-content">
-      <h1>
-        <span class="brand-highlight">3C</span> Thread to Success
-      </h1>
-      <div class="header-subtitle" aria-label="Brand motto">
-        Interactive Learning Games
-      </div>
-    </div>
-    
-    <!-- Game Info Panel (Hidden by default, shown when game loads) -->
-    <div id="game-info" class="game-info" style="display: none;" role="complementary" aria-live="polite">
-      <div class="game-title" id="current-game-title"></div>
-      <div class="game-stats">
-        <span id="game-timer" class="stat-item">
-          <span class="stat-label">Time:</span>
-          <span class="stat-value">00:00</span>
-        </span>
-        <span id="game-score" class="stat-item">
-          <span class="stat-label">Score:</span>
-          <span class="stat-value">0</span>
-        </span>
-        <span id="game-attempts" class="stat-item">
-          <span class="stat-label">Moves:</span>
-          <span class="stat-value">0</span>
-        </span>
-      </div>
-    </div>
-  </header>
-  
-  <!-- Main Content -->
-  <main id="main-content" role="main" tabindex="-1">
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen" aria-live="polite" aria-label="Game loading">
-      <div class="loading-content">
-        <div class="loading-logo">
-          <div class="logo-circle"></div>
-          <div class="brand-text">3C</div>
-        </div>
-        <div class="loading-message">
-          <p id="loading-text">Initializing game loader...</p>
-          <div class="loading-progress">
-            <div class="progress-bar">
-              <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
-            </div>
-            <div class="progress-text">
-              <span id="progress-percentage">0%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Game Container -->
-    <div id="game-container" class="game-container" role="application" aria-live="polite">
-      <noscript>
-        <div class="no-script-message">
-          <h2>JavaScript Required</h2>
-          <p>This application requires JavaScript to function properly. Please enable JavaScript in your browser settings and refresh the page.</p>
-        </div>
-      </noscript>
-    </div>
-    
-    <!-- Game Controls (Hidden by default, shown when game is active) -->
-    <div id="game-controls" class="game-controls" style="display: none;" role="toolbar" aria-label="Game controls">
-      <button id="pause-btn" class="control-btn" aria-label="Pause game">
-        <span class="btn-icon">⏸️</span>
-        <span class="btn-text">Pause</span>
-      </button>
-      <button id="restart-btn" class="control-btn" aria-label="Restart game">
-        <span class="btn-icon">🔄</span>
-        <span class="btn-text">Restart</span>
-      </button>
-      <button id="hint-btn" class="control-btn" aria-label="Get hint">
-        <span class="btn-icon">💡</span>
-        <span class="btn-text">Hint</span>
-      </button>
-      <button id="settings-btn" class="control-btn" aria-label="Game settings">
-        <span class="btn-icon">⚙️</span>
-        <span class="btn-text">Settings</span>
-      </button>
-    </div>
-  </main>
-  
-  <!-- Footer -->
-  <footer role="contentinfo">
-    <div class="footer-content">
-      <div class="footer-motto">
-        <strong>We Rise as One – Because Unity is Strength</strong>
-      </div>
-      <div class="footer-links">
-        <button id="about-btn" class="footer-link" aria-label="About 3C Thread to Success">About</button>
-        <span class="separator">•</span>
-        <button id="help-btn" class="footer-link" aria-label="Game help and instructions">Help</button>
-        <span class="separator">•</span>
-        <button id="accessibility-btn" class="footer-link" aria-label="Accessibility options">Accessibility</button>
-      </div>
-      <div class="footer-copyright">
-        <small>&copy; 2025 3C Thread to Success. All rights reserved.</small>
-      </div>
-    </div>
-  </footer>
-  
-  <!-- Modal Container (for help, about, settings dialogs) -->
-  <div id="modal-container" class="modal-container" style="display: none;" role="dialog" aria-hidden="true" aria-modal="true">
-    <div class="modal-backdrop" aria-hidden="true"></div>
-    <div class="modal-content" role="document">
-      <header class="modal-header">
-        <h2 id="modal-title" class="modal-title"></h2>
-        <button id="modal-close" class="modal-close" aria-label="Close dialog">&times;</button>
-      </header>
-      <div id="modal-body" class="modal-body"></div>
-      <footer class="modal-footer">
-        <button id="modal-ok" class="modal-btn modal-btn-primary">OK</button>
-      </footer>
-    </div>
-  </div>
-  
-  <!-- Error Boundary Fallback -->
-  <div id="error-boundary" class="error-boundary" style="display: none;" role="alert">
-    <div class="error-content">
-      <h2>Something went wrong</h2>
-      <p>We encountered an unexpected error. Please refresh the page to try again.</p>
-      <button onclick="location.reload()" class="retry-button">Refresh Page</button>
-      <details class="error-details">
-        <summary>Technical Details</summary>
-        <pre id="error-details-content"></pre>
-      </details>
-    </div>
-  </div>
-
-  <!-- Service Worker Registration (disabled for Claude environment) -->
-  <script>
-    // Service Worker disabled in Claude environment to prevent console errors
-    // Uncomment below when deploying to your own domain:
-    /*
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js')
-          .then(registration => {
-            console.log('SW registered: ', registration);
-          })
-          .catch(registrationError => {
-            console.log('SW registration failed: ', registrationError);
-          });
-      });
-    }
-    */
-  </script>
-  
-  <!-- Enhanced Loading Experience -->
-  <script>
-    // Enhanced loading screen with progress simulation
-    (function() {
-      const loadingScreen = document.getElementById('loading-screen');
-      const progressFill = document.getElementById('progress-fill');
-      const progressPercentage = document.getElementById('progress-percentage');
-      const loadingText = document.getElementById('loading-text');
-      
-      const loadingSteps = [
-        { text: 'Initializing game loader...', progress: 0 },
-        { text: 'Loading configuration...', progress: 25 },
-        { text: 'Preparing game assets...', progress: 50 },
-        { text: 'Setting up game engine...', progress: 75 },
-        { text: 'Starting game...', progress: 100 }
-      ];
-      
-      let currentStep = 0;
-      
-      function updateLoadingProgress() {
-        if (currentStep < loadingSteps.length) {
-          const step = loadingSteps[currentStep];
-          loadingText.textContent = step.text;
-          progressFill.style.width = step.progress + '%';
-          progressPercentage.textContent = step.progress + '%';
-          currentStep++;
-          
-          if (currentStep < loadingSteps.length) {
-            setTimeout(updateLoadingProgress, 200 + Math.random() * 300);
-          } else {
-            // Hide loading screen after final step
-            setTimeout(() => {
-              loadingScreen.style.opacity = '0';
-              setTimeout(() => {
-                loadingScreen.style.display = 'none';
-              }, 300);
-            }, 500);
-          }
-        }
-      }
-      
-      // Start loading simulation
-      setTimeout(updateLoadingProgress, 100);
-    })();
-    
-    // Global error handler
-    window.addEventListener('error', (event) => {
-      console.error('Global error:', event.error);
-      const errorBoundary = document.getElementById('error-boundary');
-      const errorDetails = document.getElementById('error-details-content');
-      
-      if (errorDetails) {
-        errorDetails.textContent = event.error ? event.error.stack : 'Unknown error';
-      }
-      
-      if (errorBoundary) {
-        errorBoundary.style.display = 'flex';
-      }
-    });
-    
-    // Unhandled promise rejection handler
-    window.addEventListener('unhandledrejection', (event) => {
-      console.error('Unhandled promise rejection:', event.reason);
-      // You can add additional error reporting here
-    });
-  </script>
-  
-  <!-- Main Game Loader Module -->
-  <script type="module" src="loader.js"></script>
-  
-  <!-- Analytics (Optional - replace with your analytics code) -->
-  <!-- 
-  <script>
-    // Add your analytics code here
-    // Example: Google Analytics, Adobe Analytics, etc.
-  </script>
-  -->
+  draw();
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(draw, 150);
+  });
+</script>
 </body>
 </html>

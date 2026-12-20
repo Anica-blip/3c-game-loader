@@ -8,6 +8,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sign-in guard (owner only). Keep these three lines first in <head>, before any other script.
+       Hidden by default: the guard shows the page only after the owner check passes. -->
+  <style>html { visibility: hidden; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="../../../auth-guard.js"></script>
   <title>Setting the Stage — Admin</title>
   <link rel="icon" href="../../../shared/favicon.png">
   <link rel="stylesheet" href="../../../style.css">
@@ -15,6 +20,7 @@
 </head>
 <body>
   <div class="admin-wrap">
+    <div style="text-align:right;margin-bottom:8px;"><button class="admin-btn" type="button" onclick="GameLoaderAuth.signOut()">Sign out</button></div>
     <h1 class="admin-title">Setting the Stage — Admin</h1>
 
     <!-- Shown until a token is saved -->

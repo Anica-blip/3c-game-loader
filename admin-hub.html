@@ -4,50 +4,112 @@
      line below, change the emoji, name, and href to that game's own
      admin/index.html path. That's the whole process, no other edits needed. -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Sign-in guard (owner only). Keep these three lines first in <head>, before any other script.
+       Hidden by default: the guard shows the page only after the owner check passes. -->
+  <style>html { visibility: hidden; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="auth-guard.js"></script>
+  <meta name="robots" content="noindex, nofollow">
   <title>3C Challenge Games — Admin Hub</title>
   <link rel="icon" href="shared/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fonts.css">
   <style>
+    :root {
+      --deep:   #0a0416;
+      --accent: #7b3fe4;
+      --teal:   #00d4c8;
+      --gold:   #c9a84c;
+      --white:  #f0eaf8;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background: var(--deep);
+      color: var(--white);
+      font-family: 'Open Sans', sans-serif;
+    }
+
     .hub-wrap {
       max-width: 560px;
       margin: 0 auto;
-      padding: var(--spacing-xl) var(--spacing-md);
+      padding: 48px 24px;
+    }
+
+    .hub-top {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 28px;
+    }
+
+    .signout-btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: transparent;
+      border: 1px solid rgba(0, 212, 200, 0.55);
+      border-radius: 2px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+    }
+
+    .signout-btn:hover, .signout-btn:focus-visible { border-color: var(--teal); }
+
+    .hub-eyebrow {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--teal);
+      text-align: center;
+      margin-bottom: 12px;
     }
 
     .hub-title {
-      font-family: 'Orbitron', monospace;
-      font-size: clamp(1.4rem, 4vw, 1.9rem);
-      color: var(--brand-neon-gold);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      letter-spacing: 0.04em;
       text-align: center;
-      margin-bottom: var(--spacing-lg);
+      margin-bottom: 36px;
+      background: linear-gradient(90deg, var(--teal), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .hub-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .hub-card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: var(--spacing-md) var(--spacing-lg);
-      color: var(--text-primary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1.05rem;
-      transition: var(--transition-normal);
       display: block;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px 26px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
     }
 
-    .hub-card:hover {
-      border-color: var(--brand-neon-gold);
+    .hub-card:hover, .hub-card:focus-visible {
+      background: rgba(123, 63, 228, 0.1);
+      border-color: var(--gold);
       transform: translateY(-2px);
     }
   </style>
@@ -55,10 +117,14 @@
 <body>
 
   <div class="hub-wrap">
+    <div class="hub-top">
+      <button class="signout-btn" type="button" onclick="GameLoaderAuth.signOut()">Sign out</button>
+    </div>
+    <p class="hub-eyebrow">3C Thread To Success™</p>
     <h1 class="hub-title">Admin Hub</h1>
     <div class="hub-list">
-      <a class="hub-card" href="games/maverick-surfboard/admin/index.html">🦆 Maverick Surfboard</a>
       <a class="hub-card" href="games/aurion/admin/index.html">💎 Aurion</a>
+      <a class="hub-card" href="games/maverick-surfboard/admin/index.html">🦆 Maverick Surfboard</a>
       <!-- Add the next one here, same pattern -->
     </div>
   </div>

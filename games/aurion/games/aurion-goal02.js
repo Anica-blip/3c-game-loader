@@ -15,7 +15,6 @@
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const STYLE_FILE = 'goal-02.css';
-const NOTE_FONT_URL = 'https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap';
 
 // Same rule as goal 01: a bare filename lives in this game's assets/ folder.
 // Added: "../" and "./" pass through (used for ../../shared/diamond.png).
@@ -285,7 +284,7 @@ export function startGame(config, container) {
   async function boot() {
     const styleReady = loadStyle(`${STYLE_FILE}?_cb=${Date.now()}`, 'css');
     const fontReady = Promise.race([
-      loadStyle(NOTE_FONT_URL, 'font').then(() => (document.fonts ? document.fonts.load('20px "Patrick Hand"') : null)).catch(() => {}),
+      (document.fonts ? document.fonts.load('20px "Patrick Hand"') : Promise.resolve()).catch(() => {}),
       new Promise((r) => setTimeout(r, 4000))
     ]);
     const parentName = config.inheritFrom || 'goals.01';

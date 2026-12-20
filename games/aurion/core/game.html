@@ -12,9 +12,8 @@
        which is why the browser was silently falling back to a system font no
        matter what was set in the admin panel — style.css only names these
        fonts, it never loaded them. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Self-hosted: fonts.css in the repo root declares these fonts from /fonts, so no request goes to Google Fonts. -->
+  <link href="../../../fonts.css" rel="stylesheet">
   <!-- Stylesheet is picked per theme, not one shared file every theme edits.
        core-01 ("game one") keeps its own style.css sitting right here in
        games/aurion/core/ — same file, same URL, same version tag as always,

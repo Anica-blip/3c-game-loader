@@ -34,26 +34,31 @@ Together, they create a balanced environment for growth, learning, and progressi
 
 The 3C Game Loader is a mobile-first framework for playing different interactive games from JSON config files. A game is a config file plus its artwork: the loader reads the file named in the address (`?configName=`) and builds the game from it, so a new game or a new series does not need new code unless it needs a genuinely new mechanic.
 
-It began as a card-flip framework. That card game became its own app, [3c-card-games](https://github.com/Anica-blip/3c-card-games), and the loader grew into a home for game **series**. At the moment it holds the challenge series for Aurion and Maverick.
+The front door (`index.html`) explains the loader and gives the owner a sign-in. Games are not listed there: each game is shared as a direct link and has its own landing and consent page.
 
 **Inside the loader:**
 - 🌟 **Aurion challenges** — Aurion-narrated learning challenges with no score, built from a set of mechanics: door, word picker, sorting, spin wheel and reveal cards. Each series has its own folder under `games/aurion/`, so one series never shares or mixes code with another.
 - 🏄 **Maverick Surfboard** — a separate challenge built on scored decisions, in `games/maverick-surfboard/`.
 - 🧩 **Series template** — a proven starting folder for a new Aurion series, in `games/aurion/_template/` (see its own [README](games/aurion/_template/README.md)).
-- 🃏 **Earlier mini-games** — the loader's first modules: card flip, bingo grid, category cards, quadrant reveal, spin wheel, tower of cups and vault door.
-- 🛠️ **Admin editors** — an admin hub and an editor for each series, for building and editing a game's config without touching code.
+- 🃏 **Earlier mini-games** — the loader's first modules: card flip, bingo grid, category cards, quadrant reveal, spin wheel, tower of cups and vault door. They are not linked from any page and are due for a clean-up.
+- 🛠️ **Admin** — an owner-only sign-in, an admin hub and an editor for each series, for building and editing a game's config without touching code.
 
 ### Folder structure
 
-| Folder | What is in it |
+| Folder or file | What is in it |
 |---|---|
+| `index.html` | The front door: what the loader is, the owner sign-in and a link to the code |
+| `login.html` and `auth-guard.js` | The owner sign-in page and the guard that protects the admin pages |
+| `admin-hub.html` | The page the owner sees after signing in, with a link to each series' admin editor |
+| `fonts.css` and `fonts/` | The self-hosted fonts the games and the sign-in page use |
 | `games/aurion/` | The Aurion series, each in its own folder, with the shared default artwork, the admin editor and the `_template` |
 | `games/maverick-surfboard/` | The Maverick Surfboard challenge, with its own admin editor |
 | `games/setting-the-stage/` | A neutral master copy of the admin editor, used to start an editor for a new character |
 | `games/` (loose files) | The earlier mini-games |
-| `config/` | The original card-flip config |
-| `admin/` and `admin-hub.html` | The original editor and the hub that links to the admin editors |
+| `loader.js` | The shared loader every game page uses |
 | `shared/` and `static/` | Logo, favicon, diamond image and general artwork |
+| `main.js`, `config/`, `admin/` | Files from the original card-flip framework, no longer linked from the front door |
+| `landing.html` | An earlier Aurion welcome page, not linked from the front door |
 
 ---
 
@@ -61,27 +66,32 @@ It began as a card-flip framework. That card game became its own app, [3c-card-g
 
 | Part | What it is |
 |---|---|
-| Front end | Plain HTML, CSS and JavaScript — no framework. Fonts: Luckiest Guy and Poppins, from Google Fonts |
+| Front end | Plain HTML, CSS and JavaScript — no framework. The game and sign-in fonts (Luckiest Guy, Poppins, Patrick Hand, Open Sans) are served from this repository; the admin editors still load Orbitron and Inter from Google Fonts |
 | Game content | One JSON config file per game, loaded by `loader.js` |
 | Media | Images, audio and video served from the Cloudflare R2 bucket at `games.3c-public-library.org` |
 | Hosting | GitHub Pages, at `anica-blip.github.io/3c-game-loader` |
-| Database | None. `supabase.js` is an empty placeholder for later |
+| Database | None for the games. Supabase (project Aurion 3C Mascot) is used for the owner sign-in only |
 | Workers | None |
-| Admin access | A GitHub personal access token (see below) |
+| Admin access | GitHub sign-in through Supabase, owner only; the editors then ask for a GitHub personal access token |
+
+Details of every connection are in [SETUP.md](SETUP.md).
 
 ---
 
 ## 🔐 Security and Privacy
 
-- Players do not sign in. The games have no accounts and no database.
-- The admin editors need a GitHub personal access token to open. The token is pasted once, kept only in the owner's browser, and used to read the game's config files from this repository.
-- Changes are not written back by the editor. A game's config is exported from the editor as a JSON file, then copied into the repository by hand.
-- No tokens or keys are stored in this repository.
+- Players do not sign in. The games keep no accounts, scores or player data.
+- The admin hub and the admin editors sit behind an owner-only sign-in: GitHub through Supabase, then a check that the account is the owner's. Any other account is signed out.
+- The sign-in hides the admin pages; it does not make the repository private. The game config files are public, and only the owner's GitHub token can change them.
+- The editors need a GitHub personal access token to open. The token is pasted once, kept only in the owner's browser, and used to read and update the game's config files in this repository.
+- An editor can export a game's config as a JSON file, to be copied into the repository by hand. The direct Save button is not working yet (see the open points in [SETUP.md](SETUP.md)).
+- No tokens or keys are stored in this repository. Only the public Supabase address and public key appear in the sign-in files.
 
 ---
 
 ## 📖 Documentation
 
+- [SETUP.md](SETUP.md) — every connection, address and test for this app
 - [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md) — legal protection notice
 - [CHARACTER_DECLARATIONS.md](CHARACTER_DECLARATIONS.md) — declared characters, names and artwork
 - [games/aurion/_template/README.md](games/aurion/_template/README.md) — how to start a new Aurion series from the template

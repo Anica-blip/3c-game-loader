@@ -19,9 +19,8 @@
        which is why the browser was silently falling back to a system font no
        matter what was set in the admin panel — style.css only names these
        fonts, it never loaded them. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Self-hosted: fonts.css in the repo root declares these fonts from /fonts, so no request goes to Google Fonts. -->
+  <link href="../../../fonts.css" rel="stylesheet">
   <!-- Cache-busting: style.css and loader.js are referenced by a plain <link>/
        <script> tag, so unlike the dynamically-fetched config JSON and game
        module (which loader.js now busts automatically on every load), the

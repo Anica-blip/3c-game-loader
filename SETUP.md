@@ -82,12 +82,12 @@ Tested on 20.12.2026 with a stand-in for Supabase. The real sign-in and sign-out
 - The editors still ask for the GitHub token after the owner sign-in. Replacing it is a later stage.
 - Admin editors still use the old styling. Their Orbitron and Inter come from Google Fonts through the `@import` in the root `style.css`; it is left in place on purpose, so the editors keep their look until they are restyled. When they are, move them to the self-hosted fonts and remove that `@import` (and the three `style.css` links in the editors, if nothing else needs the file).
 - Maverick's CSS names Montserrat but nothing loads it, so it shows in Arial.
-- `landing.html` is the earlier Aurion welcome page: its button is broken and its redirect targets (`3c-game`, `3c-puzzle`, `3c-challenge`) no longer exist.
-- Unused or unlinked: the card-flip files (`main.js`, `config/card-flip.json`, `games/card-flip.js`, `admin/editor.*`), the seven mini-games in `games/`, `supabase.js` (empty placeholder), `lib/` (empty), and the file `games/aurion/_template/,gitkeep` (comma in the name). `docs/COMPONENT_MAP.md` has not been written.
+- Unused or unlinked: what is left of the card-flip framework (`main.js`, `admin/editor.*`), the six mini-games in `games/`, `supabase.js` (empty placeholder), `lib/` (empty), and the file `games/aurion/_template/,gitkeep` (comma in the name). `docs/COMPONENT_MAP.md` has not been written.
 
 ## 10. Change log
 
 | Date | Change | By |
 |---|---|---|
+| 20.12.2026 | Removed the original card-flip skeleton and the old welcome page: `landing.html`, `config/card-flip.json`, `games/card-flip.js` (`static/7.png` removed by Chef) | Champ, on Chef's word |
 | 20.12.2026 | Patrick Hand self-hosted: the Google Fonts load removed from `aurion-goal02.js` to `aurion-goal05.js` (three lines each; the font now comes from `fonts.css`) | Champ, on Chef's word |
 | 20.12.2026 | Stage one: owner sign-in (`login.html`, `auth-guard.js`) and guard on the admin hub and three admin pages; new front door `index.html` (the old flip-card page is replaced); self-hosted fonts (`fonts.css`, `fonts/`) and the font link swapped in the three Aurion `game.html` pages; admin hub restyled; README.md rewritten to the template; SETUP.md added | Champ, on Chef's word |

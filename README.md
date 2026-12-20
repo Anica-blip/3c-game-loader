@@ -40,7 +40,7 @@ The front door (`index.html`) explains the loader and gives the owner a sign-in.
 - 🌟 **Aurion challenges** — Aurion-narrated learning challenges with no score, built from a set of mechanics: door, word picker, sorting, spin wheel and reveal cards. Each series has its own folder under `games/aurion/`, so one series never shares or mixes code with another.
 - 🏄 **Maverick Surfboard** — a separate challenge built on scored decisions, in `games/maverick-surfboard/`.
 - 🧩 **Series template** — a proven starting folder for a new Aurion series, in `games/aurion/_template/` (see its own [README](games/aurion/_template/README.md)).
-- 🃏 **Earlier mini-games** — the loader's first modules: card flip, bingo grid, category cards, quadrant reveal, spin wheel, tower of cups and vault door. They are not linked from any page and are due for a clean-up.
+- 🃏 **Earlier mini-games** — the loader's first modules: bingo grid, category cards, quadrant reveal, spin wheel, tower of cups and vault door. They are not linked from any page and are due for a clean-up.
 - 🛠️ **Admin** — an owner-only sign-in, an admin hub and an editor for each series, for building and editing a game's config without touching code.
 
 ### Folder structure
@@ -57,8 +57,7 @@ The front door (`index.html`) explains the loader and gives the owner a sign-in.
 | `games/` (loose files) | The earlier mini-games |
 | `loader.js` | The shared loader every game page uses |
 | `shared/` and `static/` | Logo, favicon, diamond image and general artwork |
-| `main.js`, `config/`, `admin/` | Files from the original card-flip framework, no longer linked from the front door |
-| `landing.html` | An earlier Aurion welcome page, not linked from the front door |
+| `main.js` and `admin/` | Leftovers of the original card-flip framework, no longer linked from the front door |
 
 ---
 

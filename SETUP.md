@@ -31,7 +31,7 @@ Every outside connection of this app in one place. Names only: no key, token or 
 | GitHub: REST API | The editors read config files from the public repo and need no token. If GitHub's read limit is reached, a PAT bar opens and the token typed there is used for reading (kept in the browser, never in the repo; the Forget token button removes it). Writing to the repo from the editors is switched off |
 | Cloudflare R2, at `games.3c-public-library.org` | Game images, audio and video. Bucket name: not checked |
 | jsDelivr | Serves the `supabase-js` library to the sign-in and admin pages |
-| Google Fonts | No page loads it any more. The `@import` for Orbitron and Inter is still on line 3 of the root `style.css`, which no page links after this push (see the open points). The game, sign-in and admin fonts are self-hosted |
+| Google Fonts | Not used. The root `style.css` that held the Orbitron and Inter `@import` was removed on 23.12.2026. The game, sign-in and admin fonts are self-hosted |
 
 ## 4. Supabase
 
@@ -89,15 +89,16 @@ Sign-in tested live by Chef on 20.12.2026. The editor checks above (all three ed
 - Saving straight to the repo from the editors is switched off (the sign-in gives the page no write access, and the old token did not allow it). Themes are kept as a working copy in the browser and exported as a file. Replacing this with a proper login is a later stage.
 - Each editor opens the theme named by `defaultTheme` in its `admin.js` if it exists, otherwise the first theme in the list (`goals.01` for Aurion, because there is no theme called `aurion`). Export always names the file after the theme selected at that moment.
 - The editors read the public repo with no token. GitHub allows about 60 such reads an hour per connection; if that is reached the PAT bar opens. The token key is `gameAdminPAT`, the same for every editor (the Maverick editor used to have its own key; a token saved under that old key is no longer read).
-- The root `style.css` is linked by no page after this push. It still holds the Google Fonts `@import` for Orbitron and Inter, and can be removed on Chef's word. Maverick's game and editor form keep their own config shape (no fixed pages, no buttons); Chef plans to bring Maverick's system in line with Aurion's later.
+- Maverick's game and editor form keep their own config shape (no fixed pages, no buttons); Chef plans to bring Maverick's system in line with Aurion's later.
 - `games/setting-the-stage/` now carries Aurion's current form (its old form was an older, simpler copy), so a new game starts with the same fields as Aurion. Mechanic fields for the six mini-games in `games/` are included.
 - Maverick's CSS names Montserrat but nothing loads it, so it shows in Arial.
-- The six mini-games in `games/` are not linked from any page; they are kept as starting points for new mechanics. The file `games/aurion/_template/,gitkeep` has a comma in its name. `docs/COMPONENT_MAP.md` has not been written.
+- The six mini-games in `games/` are not linked from any page; they are kept as starting points for new mechanics. `docs/COMPONENT_MAP.md` has not been written.
 
 ## 10. Change log
 
 | Date | Change | By |
 |---|---|---|
+| 23.12.2026 | Root `style.css` removed (no page linked it; it held the Google Fonts `@import`). `games/aurion/_template/,gitkeep` renamed to `.gitkeep`. Two out-of-date comments in `admin/admin-core.js` corrected (commit `d64ea5c`) | Champ, on Chef's word |
 | 20.12.2026 | One shared admin app. New `admin/admin-core.js` and `admin/admin-core.css` carry everything the editors have in common: reads the public repo with no token, a PAT bar that opens only when GitHub asks for a token, series and game lists found from the repo, working copies and the unsaved-edits warning, Export with scene ids renumbered, the repo or Cloudflare hint under each image box, and the landing page look. Aurion, Maverick and `games/setting-the-stage/` keep only their own form code and a short start block. Aurion: new scenes land before the Send-off page and carry the landing page's button; goals.01's `send-off page` recognised as a fixed page. Maverick: Save working copy, Save a copy as and Export like Aurion (the old Save to GitHub buttons are gone); a new scene copies the background and duck image of the scene before it. Removed the three per-game `admin.css` files and the empty placeholders `admin/.gitkeep`, `config/.gitkeep`, `static/.gitkeep` | Champ, on Chef's word |
 | 20.12.2026 | Clean-up: removed `main.js`, `admin/editor.html`, `admin/editor.css`, `admin/editor.js`, `supabase.js` and the three root placeholders `lib/.gitkeep`, `public/.gitkeep`, `assets/.gitkeep`; `loader.js` no longer falls back to a `card-flip` config and shows "No game chosen" when `?configName=` is missing; README wording for the mini-games | Champ, on Chef's word |
 | 20.12.2026 | Removed the original card-flip skeleton and the old welcome page: `landing.html`, `config/card-flip.json`, `games/card-flip.js` (`static/7.png` removed by Chef) | Champ, on Chef's word |

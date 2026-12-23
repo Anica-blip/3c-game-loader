@@ -117,10 +117,11 @@ function apiHeaders(useToken = true) {
   return headers;
 }
 
-// The pop-up: a long glass bar across the screen, just "PAT" and the field.
-// Enter keeps the token and carries on, Esc (or a click outside the bar) closes.
+// The pop-up: a small glass pill in the middle of the screen, just "PAT" and a short
+// field. Enter checks the token with GitHub: "Accepted" and the bar closes, or
+// "Wrong token" and the bar stays open for another try. Esc (or a click outside) closes.
 let tokenAsk = null;
-// Set when the bar was closed without a token (or GitHub refused the token), so the
+// Set when the bar was closed with Esc or a click outside (no token given), so the
 // other reads that are still queued do not open it again straight away. Cleared by
 // the next click or key press on the page.
 let tokenDeclined = false;
